@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HeaderGuard — HTTP Header &amp; Auth Profile Switcher for Chrome and Edge</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="wordmark" href="./index.html">HeaderGuard</a>
+        <nav>
+          <a href="./privacy.html">Privacy</a>
+          <a href="https://github.com/lukebelliveau/headerguard">GitHub</a>
+        </nav>
+      </header>
+
+      <h1>Modify HTTP headers and auth profiles in Chrome and Edge.</h1>
+      <p class="lead">
+        A clean, open-source Manifest V3 extension built on Chrome and Edge's native
+        <code>declarativeNetRequest</code> engine. No ads, no analytics, no remote servers.
+      </p>
+
+      <div class="actions">
+        <a class="button primary" href="https://github.com/lukebelliveau/headerguard">
+          View Source on GitHub
+        </a>
+        <a class="button" href="./privacy.html">Privacy Policy</a>
+      </div>
+
+      <div class="plate" aria-label="HeaderGuard local execution boundary">
+        <svg viewBox="0 0 680 124" xmlns="http://www.w3.org/2000/svg" role="img">
+          <rect x="8" y="16" width="160" height="72" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.28" />
+          <text x="88" y="45" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">Profiles &amp; Scopes</text>
+          <text x="88" y="65" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="currentColor" fill-opacity="0.65">chrome.storage.local</text>
+
+          <line x1="168" y1="52" x2="218" y2="52" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5" />
+          <polygon points="218,48 226,52 218,56" fill="currentColor" fill-opacity="0.55" />
+
+          <rect x="226" y="16" width="212" height="72" rx="6" fill="none" stroke="#2563eb" stroke-width="1.5" />
+          <text x="332" y="45" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">MV3 Rule Compiler</text>
+          <text x="332" y="65" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="currentColor" fill-opacity="0.65">RFC 7230 · RE2 · Priority</text>
+
+          <line x1="438" y1="52" x2="488" y2="52" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5" />
+          <polygon points="488,48 496,52 488,56" fill="currentColor" fill-opacity="0.55" />
+
+          <rect x="496" y="16" width="176" height="72" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.28" />
+          <text x="584" y="45" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">Browser Network</text>
+          <text x="584" y="65" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="currentColor" fill-opacity="0.65">declarativeNetRequest</text>
+
+          <text x="340" y="112" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="currentColor" fill-opacity="0.6">
+            100% local inside your browser — zero external servers, zero content scripts, zero telemetry
+          </text>
+        </svg>
+      </div>
+
+      <h2>What it does</h2>
+      <ul>
+        <li><strong>Request headers, response headers &amp; query parameters:</strong> <code>set</code>, <code>append</code>, and <code>remove</code> rules with domain, URL filter, RE2 regex, and resource-type scoping.</li>
+        <li><strong>Tab-aware popup:</strong> See immediately whether your active profile matches the current tab, and scope or unscope a site in one click.</li>
+        <li><strong>Auth presets:</strong> Quick-add Bearer tokens, UTF-8 safe Basic Auth, and API keys without manual encoding.</li>
+        <li><strong>Conflict detection:</strong> Warns when two active profiles overwrite the same header on overlapping domains.</li>
+        <li><strong>ModHeader migration:</strong> Import existing ModHeader JSON exports directly into Manifest V3 profiles.</li>
+        <li><strong>Safe sharing:</strong> Export passphrase-encrypted AES-GCM team bundles (<code>.enc.json</code>), redacted plaintext JSON with secrets replaced by <code>&lt;REDACTED&gt;</code>, or shell-escaped <code>curl</code> commands.</li>
+      </ul>
+
+      <h2>Permissions</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Permission</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>declarativeNetRequest</code> &amp; <code>declarativeNetRequestWithHostAccess</code></td>
+            <td>Registers your active header and query-parameter rules directly with the browser network stack.</td>
+          </tr>
+          <tr>
+            <td><code>storage</code></td>
+            <td>Saves profiles locally in <code>chrome.storage.local</code>.</td>
+          </tr>
+          <tr>
+            <td><code>activeTab</code></td>
+            <td>Reads the active tab URL only when you open the popup, to show scope matching and copy <code>curl</code>.</td>
+          </tr>
+          <tr>
+            <td><code>&lt;all_urls&gt;</code></td>
+            <td>Required by Manifest V3 so rules can match whichever localhost, staging, or API host you configure.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <footer>
+        <span>MIT License · Open-source Manifest V3 extension</span>
+        <span>
+          <a href="./privacy.html">Privacy Policy</a> ·
+          <a href="https://github.com/lukebelliveau/headerguard/issues">Report an issue</a>
+        </span>
+      </footer>
+    </main>
+  </body>
+</html>

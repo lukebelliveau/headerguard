@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "HeaderGuard",
+  "short_name": "HeaderGuard",
+  "version": "1.0.0",
+  "description": "Zero-ad, zero-telemetry HTTP header, query parameter, and auth profile switcher built on Manifest V3 declarativeNetRequest.",
+  "minimum_chrome_version": "105",
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess",
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "HeaderGuard — HTTP Header & Auth Profile Switcher",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  }
+}

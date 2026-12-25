@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — HeaderGuard</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="wordmark" href="./index.html">HeaderGuard</a>
+        <nav>
+          <a href="./index.html">Overview</a>
+          <a href="https://github.com/lukebelliveau/headerguard">GitHub</a>
+        </nav>
+      </header>
+
+      <h1>HeaderGuard Privacy Policy</h1>
+      <p class="lead">
+        Effective December 25, 2026 · Extension Version 1.0.0 (Manifest V3) · Chrome and Microsoft Edge
+      </p>
+
+      <h2>1. Summary</h2>
+      <p>
+        HeaderGuard collects, transmits, sells, and shares <strong>zero user data</strong>.
+        The extension includes no analytics, no crash reporting, no advertising SDKs, no remote
+        code, and makes zero outbound network requests of its own.
+      </p>
+
+      <h2>2. Local-Only Storage</h2>
+      <p>
+        Profiles, header rules, authentication presets, and domain filters are stored strictly on
+        your machine inside browser-managed <code>chrome.storage.local</code>. HeaderGuard does
+        not use <code>chrome.storage.sync</code> and does not transmit stored profiles to any
+        server. Removing the extension or clearing extension storage deletes all saved data.
+      </p>
+
+      <h2>3. Permissions</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Permission</th>
+            <th>Used for</th>
+            <th>Never used for</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>declarativeNetRequest</code> &amp; <code>declarativeNetRequestWithHostAccess</code></td>
+            <td>Compiles active profiles into native browser rules that modify headers or query parameters on user-configured URLs.</td>
+            <td>Never reads response bodies, browsing history, or unrelated cookies.</td>
+          </tr>
+          <tr>
+            <td><code>storage</code></td>
+            <td>Persists profiles locally in <code>chrome.storage.local</code>.</td>
+            <td>Never transmits storage to remote servers.</td>
+          </tr>
+          <tr>
+            <td><code>activeTab</code></td>
+            <td>Reads the active tab's URL only when you open the popup to show whether a profile matches and build a local <code>curl</code> command.</td>
+            <td>Never tracks tabs in the background, injects content scripts, or reads page DOM content.</td>
+          </tr>
+          <tr>
+            <td><code>&lt;all_urls&gt;</code></td>
+            <td>Allows your rules to apply to any localhost, staging, QA, or API hostname you configure at runtime.</td>
+            <td>Never scrapes pages or sends visited URLs off your device.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>4. Encrypted Exports &amp; Secret Redaction</h2>
+      <ul>
+        <li><strong>Encrypted team exports (<code>.enc.json</code>):</strong> Encrypted and decrypted locally in your browser using the Web Crypto API (PBKDF2-SHA256 + AES-GCM 256-bit). Passphrases are never stored or sent anywhere.</li>
+        <li><strong>Redacted plaintext exports:</strong> Automatically replace <code>Authorization</code>, <code>Cookie</code>, <code>Set-Cookie</code>, <code>X-API-Key</code>, <code>*Token*</code>, <code>*Secret*</code>, and auth credentials with <code>&lt;REDACTED&gt;</code>.</li>
+      </ul>
+
+      <h2>5. Policy Compliance &amp; Verification</h2>
+      <p>
+        HeaderGuard complies with the Chrome Web Store User Data Policy (including Limited Use
+        requirements) and Microsoft Edge Add-ons Developer Policies. Its Content Security Policy is
+        locked to <code>script-src 'self'; object-src 'self';</code>. You can verify zero outbound
+        traffic by opening <code>chrome://extensions</code> → Inspect views: service worker →
+        Network tab while using the extension.
+      </p>
+
+      <h2>6. Contact</h2>
+      <p>
+        For privacy questions or security reports, open an issue at
+        <a href="https://github.com/lukebelliveau/headerguard/issues">github.com/lukebelliveau/headerguard/issues</a>.
+      </p>
+
+      <footer>
+        <span>HeaderGuard · MIT License</span>
+        <a href="./index.html">Back to overview</a>
+      </footer>
+    </main>
+  </body>
+</html>
