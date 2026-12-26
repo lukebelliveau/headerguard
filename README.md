@@ -2,6 +2,7 @@
 
 A clean, zero-ad, zero-telemetry **Manifest V3** browser extension for Google Chrome and Microsoft Edge that modifies HTTP request headers, response headers, URL query parameters, and auth credentials using Chrome's native `declarativeNetRequest` engine.
 
+- **Microsoft Edge Add-ons:** `https://microsoftedge.microsoft.com/addons/detail/iinmhpkdpncmladbjkiloeodgdplfobb`
 - **Homepage:** `https://lukebelliveau.github.io/headerguard/`
 - **Privacy Policy:** `https://lukebelliveau.github.io/headerguard/privacy.html`
 
@@ -12,12 +13,13 @@ A clean, zero-ad, zero-telemetry **Manifest V3** browser extension for Google Ch
 - **Conflict detection:** Warns when multiple active profiles modify the same header or query parameter on overlapping scopes.
 - **ModHeader migration:** 1-click import of legacy ModHeader JSON exports.
 - **Safe exports:** Passphrase-encrypted AES-GCM team bundles (`.enc.json`), secret-redacted plaintext JSON, and shell-escaped `curl` / `fetch()` snippets.
+- **Native MV3 i18n:** Localized in English, Japanese, Simplified Chinese, German, French, Spanish, Brazilian Portuguese, and Korean.
 
 ## Build & Verify Locally
 
 ```bash
 npm install
-npm test          # 27 Vitest unit tests
+npm test          # 37 Vitest unit tests
 npm run build     # Generates icons, type-checks, builds MV3 extension into dist/
 ```
 
