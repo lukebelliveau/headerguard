@@ -13,6 +13,7 @@ import {
   type RuleOrigin,
 } from '../types/models';
 import { materializeAuthPreset } from './authPresets';
+import { t } from './i18n';
 import {
   normalizeResourceType,
   validateDomain,
@@ -126,7 +127,7 @@ function compileHeaderList(
         profileId: profile.id,
         profileName: profile.name,
         itemId: hdr.id,
-        message: nameCheck.error ?? `Invalid header name "${hdr.name}".`,
+        message: nameCheck.error ?? t('ruleInvalidHeaderNameFallback', [hdr.name]),
       });
       continue;
     }
@@ -140,7 +141,7 @@ function compileHeaderList(
           profileId: profile.id,
           profileName: profile.name,
           itemId: hdr.id,
-          message: `Header "${hdr.name}": ${valueCheck.error}`,
+          message: t('ruleHeaderValueError', [hdr.name, valueCheck.error ?? '']),
         });
         continue;
       }
@@ -190,7 +191,7 @@ function compileCondition(
         code: 'INVALID_DOMAIN',
         profileId: profile.id,
         profileName: profile.name,
-        message: `Include domain error: ${check.error}`,
+        message: t('ruleIncludeDomainError', [check.error ?? '']),
       });
       continue;
     }
@@ -213,7 +214,7 @@ function compileCondition(
         code: 'INVALID_DOMAIN',
         profileId: profile.id,
         profileName: profile.name,
-        message: `Exclude domain error: ${check.error}`,
+        message: t('ruleExcludeDomainError', [check.error ?? '']),
       });
       continue;
     }
@@ -234,8 +235,7 @@ function compileCondition(
       code: 'MUTUALLY_EXCLUSIVE_FILTERS',
       profileId: profile.id,
       profileName: profile.name,
-      message:
-        'Profile specifies both urlFilter and regexFilter, which are mutually exclusive in Manifest V3 declarativeNetRequest.',
+      message: t('ruleMutuallyExclusiveFilters'),
     });
     return { condition, valid: false, isRegex: false };
   }
@@ -249,7 +249,7 @@ function compileCondition(
         code: 'INVALID_REGEX',
         profileId: profile.id,
         profileName: profile.name,
-        message: 'urlFilter contains forbidden CR, LF, or NUL characters.',
+        message: t('ruleUrlFilterControlChars'),
       });
       return { condition, valid: false, isRegex: false };
     }
@@ -263,7 +263,7 @@ function compileCondition(
         code: 'INVALID_REGEX',
         profileId: profile.id,
         profileName: profile.name,
-        message: regexCheck.error ?? 'Invalid RE2 regexFilter.',
+        message: regexCheck.error ?? t('ruleInvalidRegexFallback'),
       });
       return { condition, valid: false, isRegex: false };
     }
@@ -281,7 +281,7 @@ function compileCondition(
           code: 'INVALID_RESOURCE_TYPE',
           profileId: profile.id,
           profileName: profile.name,
-          message: `Unsupported declarativeNetRequest resourceType "${rawType}".`,
+          message: t('ruleUnsupportedResourceType', [String(rawType)]),
         });
         continue;
       }
@@ -391,7 +391,7 @@ export function compileProfilesToDnrRules(
           profileId: profile.id,
           profileName: profile.name,
           itemId: qp.id,
-          message: keyCheck.error ?? `Invalid query param key "${qp.key}".`,
+          message: keyCheck.error ?? t('ruleInvalidQueryKeyFallback', [qp.key]),
         });
         continue;
       }
@@ -412,7 +412,7 @@ export function compileProfilesToDnrRules(
             profileId: profile.id,
             profileName: profile.name,
             itemId: qp.id,
-            message: `Query param "${qp.key}": ${valCheck.error}`,
+            message: t('ruleQueryValueError', [qp.key, valCheck.error ?? '']),
           });
           continue;
         }
@@ -484,7 +484,11 @@ export function compileProfilesToDnrRules(
         code: 'REGEX_QUOTA_EXCEEDED',
         profileId: item.origin.profileId,
         profileName: item.origin.profileName,
-        message: `Regex rule quota (${maxRegexRules}) exceeded; dropped ${item.origin.kind} rule for "${item.origin.profileName}".`,
+        message: t('ruleRegexQuotaExceeded', [
+          String(maxRegexRules),
+          t(item.origin.kind === 'headers' ? 'ruleKindHeaders' : 'ruleKindQuery'),
+          item.origin.profileName,
+        ]),
       });
       continue;
     }
@@ -496,7 +500,11 @@ export function compileProfilesToDnrRules(
         code: 'QUOTA_EXCEEDED',
         profileId: item.origin.profileId,
         profileName: item.origin.profileName,
-        message: `Dynamic rule quota (${maxDynamicRules}) exceeded; dropped ${item.origin.kind} rule for "${item.origin.profileName}".`,
+        message: t('ruleDynamicQuotaExceeded', [
+          String(maxDynamicRules),
+          t(item.origin.kind === 'headers' ? 'ruleKindHeaders' : 'ruleKindQuery'),
+          item.origin.profileName,
+        ]),
       });
       continue;
     }

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { decryptVault, encryptVault } from '../../core/cryptoVault';
 import { createId } from '../../core/defaults';
 import type { Profile } from '../../types/models';
+import { t } from '../i18n';
 
 interface VaultModalProps {
   mode: 'export' | 'import';
@@ -39,11 +40,11 @@ export const VaultModal: React.FC<VaultModalProps> = ({
     setError(null);
     setSuccess(null);
     if (passphrase.length < 8) {
-      setError('Passphrase must be at least 8 characters.');
+      setError(t('vaultPassphraseMin'));
       return;
     }
     if (passphrase !== confirmPassphrase) {
-      setError('Passphrases do not match.');
+      setError(t('vaultPassphraseMismatch'));
       return;
     }
 
@@ -54,7 +55,7 @@ export const VaultModal: React.FC<VaultModalProps> = ({
       });
       const stamp = new Date().toISOString().slice(0, 10);
       downloadJsonFile(`headerguard-${stamp}.enc.json`, envelope);
-      setSuccess(`Saved encrypted export (${profiles.length} profiles).`);
+      setSuccess(t('vaultSavedExport', [String(profiles.length)]));
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     } finally {
@@ -77,11 +78,11 @@ export const VaultModal: React.FC<VaultModalProps> = ({
     setError(null);
     setSuccess(null);
     if (!vaultText.trim()) {
-      setError('Select or paste an encrypted .enc.json file.');
+      setError(t('vaultSelectFile'));
       return;
     }
     if (!passphrase) {
-      setError('Enter the passphrase.');
+      setError(t('vaultEnterPassphrase'));
       return;
     }
 
@@ -95,7 +96,9 @@ export const VaultModal: React.FC<VaultModalProps> = ({
       }));
       onImported(stamped, importMode);
       setSuccess(
-        `Imported ${stamped.length} profile(s)${decrypted.note ? ` — "${decrypted.note}"` : ''}.`
+        decrypted.note
+          ? t('vaultImportedWithNote', [String(stamped.length), decrypted.note])
+          : t('vaultImported', [String(stamped.length)])
       );
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
@@ -109,7 +112,7 @@ export const VaultModal: React.FC<VaultModalProps> = ({
       <div className="modal-panel">
         <div className="section-head" style={{ marginBottom: 12 }}>
           <strong style={{ fontSize: 14 }}>
-            {mode === 'export' ? 'Encrypted export' : 'Decrypt & import'}
+            {mode === 'export' ? t('vaultEncryptedExport') : t('vaultDecryptImport')}
           </strong>
           <button type="button" className="btn btn-ghost btn-xs" onClick={onClose}>
             ×
@@ -122,7 +125,7 @@ export const VaultModal: React.FC<VaultModalProps> = ({
         {mode === 'export' ? (
           <div>
             <div className="field-group">
-              <label className="field-label">Passphrase (8+ characters)</label>
+              <label className="field-label">{t('vaultPassphraseLabel')}</label>
               <input
                 type="password"
                 value={passphrase}
@@ -131,7 +134,7 @@ export const VaultModal: React.FC<VaultModalProps> = ({
               />
             </div>
             <div className="field-group">
-              <label className="field-label">Confirm passphrase</label>
+              <label className="field-label">{t('vaultConfirmPassphrase')}</label>
               <input
                 type="password"
                 value={confirmPassphrase}
@@ -139,17 +142,17 @@ export const VaultModal: React.FC<VaultModalProps> = ({
               />
             </div>
             <div className="field-group">
-              <label className="field-label">Note (optional)</label>
+              <label className="field-label">{t('commonNoteOptional')}</label>
               <input
                 type="text"
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                placeholder="Staging profiles"
+                placeholder={t('vaultNotePlaceholder')}
               />
             </div>
             <div className="field-row" style={{ justifyContent: 'flex-end', marginTop: 14 }}>
               <button type="button" className="btn" onClick={onClose}>
-                Close
+                {t('commonClose')}
               </button>
               <button
                 type="button"
@@ -157,14 +160,14 @@ export const VaultModal: React.FC<VaultModalProps> = ({
                 onClick={handleExport}
                 disabled={busy}
               >
-                {busy ? 'Encrypting…' : 'Download .enc.json'}
+                {busy ? t('vaultEncrypting') : t('vaultDownloadEncJson')}
               </button>
             </div>
           </div>
         ) : (
           <div>
             <div className="field-group">
-              <label className="field-label">File or JSON</label>
+              <label className="field-label">{t('vaultFileOrJson')}</label>
               <input type="file" accept=".json,.enc.json" onChange={handleFileUpload} />
               <textarea
                 rows={5}
@@ -175,7 +178,7 @@ export const VaultModal: React.FC<VaultModalProps> = ({
               />
             </div>
             <div className="field-group">
-              <label className="field-label">Passphrase</label>
+              <label className="field-label">{t('vaultPassphrase')}</label>
               <input
                 type="password"
                 value={passphrase}
@@ -191,7 +194,7 @@ export const VaultModal: React.FC<VaultModalProps> = ({
                     checked={importMode === 'merge'}
                     onChange={() => setImportMode('merge')}
                   />
-                  Merge
+                  {t('commonMerge')}
                 </label>
                 <label className="field-row" style={{ gap: 5 }}>
                   <input
@@ -200,13 +203,13 @@ export const VaultModal: React.FC<VaultModalProps> = ({
                     checked={importMode === 'replace'}
                     onChange={() => setImportMode('replace')}
                   />
-                  Replace all
+                  {t('commonReplaceAll')}
                 </label>
               </div>
             </div>
             <div className="field-row" style={{ justifyContent: 'flex-end', marginTop: 14 }}>
               <button type="button" className="btn" onClick={onClose}>
-                Close
+                {t('commonClose')}
               </button>
               <button
                 type="button"
@@ -214,7 +217,7 @@ export const VaultModal: React.FC<VaultModalProps> = ({
                 onClick={handleImport}
                 disabled={busy}
               >
-                {busy ? 'Decrypting…' : 'Import'}
+                {busy ? t('vaultDecrypting') : t('vaultImport')}
               </button>
             </div>
           </div>

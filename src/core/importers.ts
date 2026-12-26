@@ -8,6 +8,7 @@ import type {
   UrlScopeFilter,
 } from '../types/models';
 import { createId, PROFILE_COLORS } from './defaults';
+import { t } from './i18n';
 import {
   normalizeDomain,
   normalizeResourceType,
@@ -203,9 +204,7 @@ function parseModHeaderFilters(
       const normalized = normalizeDomain(rawPattern);
       const check = validateDomain(normalized);
       if (!check.valid) {
-        warnings.push(
-          `Profile "${profileTitle}": skipped invalid domain filter "${rawPattern}".`
-        );
+        warnings.push(t('importWarnInvalidDomain', [profileTitle, rawPattern]));
         continue;
       }
       if (filter.exclude) {
@@ -223,9 +222,7 @@ function parseModHeaderFilters(
         if (!resourceTypes.includes(rt)) resourceTypes.push(rt);
         filterCount++;
       } else {
-        warnings.push(
-          `Profile "${profileTitle}": skipped unsupported resourceType filter "${rawPattern}".`
-        );
+        warnings.push(t('importWarnUnsupportedResourceType', [profileTitle, rawPattern]));
       }
       continue;
     }
@@ -238,9 +235,7 @@ function parseModHeaderFilters(
           if (!excludeDomains.includes(maybeDomain)) excludeDomains.push(maybeDomain);
           filterCount++;
         } else {
-          warnings.push(
-            `Profile "${profileTitle}": MV3 declarativeNetRequest does not support negative regex exclusions ("${rawPattern}"); narrow using Exclude Domains.`
-          );
+          warnings.push(t('importWarnNegativeRegex', [profileTitle, rawPattern]));
         }
         continue;
       }
@@ -258,7 +253,11 @@ function parseModHeaderFilters(
       const regexCheck = validateRe2Regex(rawPattern);
       if (!regexCheck.valid) {
         warnings.push(
-          `Profile "${profileTitle}": skipped incompatible regex filter "${rawPattern}" (${regexCheck.error}).`
+          t('importWarnIncompatibleRegex', [
+            profileTitle,
+            rawPattern,
+            regexCheck.error ?? '',
+          ])
         );
         continue;
       }
@@ -268,7 +267,7 @@ function parseModHeaderFilters(
     }
 
     warnings.push(
-      `Profile "${profileTitle}": ModHeader filter type "${filter.type}" is not supported in MV3 declarativeNetRequest and was skipped.`
+      t('importWarnUnsupportedFilterType', [profileTitle, String(filter.type)])
     );
   }
 
@@ -282,7 +281,7 @@ function parseModHeaderFilters(
   } else if (regexPatterns.length > 1) {
     scope.regexFilter = regexPatterns.map((p) => `(?:${p})`).join('|');
     warnings.push(
-      `Profile "${profileTitle}": combined ${regexPatterns.length} ModHeader URL regex filters into a single RE2 alternation regexFilter.`
+      t('importWarnCombinedRegex', [profileTitle, String(regexPatterns.length)])
     );
   }
 
@@ -303,7 +302,7 @@ export function importModHeaderJson(input: string | unknown): ImportResult {
     try {
       parsed = JSON.parse(input);
     } catch {
-      throw new Error('ModHeader import failed: input is not valid JSON.');
+      throw new Error(t('importErrorModHeaderInvalidJson'));
     }
   } else {
     parsed = input;
@@ -319,9 +318,7 @@ export function importModHeaderJson(input: string | unknown): ImportResult {
   }
 
   if (rawProfiles.length === 0) {
-    throw new Error(
-      'No ModHeader profiles found. Expected an array of ModHeader profile objects with headers/respHeaders/filters.'
-    );
+    throw new Error(t('importErrorNoModHeaderProfiles'));
   }
 
   const warnings: string[] = [];
@@ -334,7 +331,7 @@ export function importModHeaderJson(input: string | unknown): ImportResult {
   let filterCount = 0;
 
   rawProfiles.forEach((raw, idx) => {
-    const title = (raw.title || raw.name || `Imported ModHeader Profile ${idx + 1}`).trim();
+    const title = (raw.title || raw.name || t('importDefaultModHeaderProfileName', [String(idx + 1)])).trim();
     const profileAppend = raw.appendMode === true;
 
     const reqHeaders = [
@@ -373,7 +370,7 @@ export function importModHeaderJson(input: string | unknown): ImportResult {
     profiles.push({
       id: createId('prof'),
       name: title,
-      description: 'Imported from ModHeader JSON',
+      description: t('importModHeaderDescription'),
       color: PROFILE_COLORS[idx % PROFILE_COLORS.length]!,
       enabled: false,
       priority: Math.max(1, (rawProfiles.length - idx) * 10),
@@ -406,7 +403,7 @@ function normalizeNativeProfile(raw: Partial<Profile>, idx: number): Profile {
   const now = new Date().toISOString();
   return {
     id: createId('prof'),
-    name: (raw.name || `Imported Profile ${idx + 1}`).trim(),
+    name: (raw.name || t('importDefaultProfileName', [String(idx + 1)])).trim(),
     description: raw.description ?? '',
     color: raw.color || PROFILE_COLORS[idx % PROFILE_COLORS.length]!,
     enabled: false,
@@ -451,7 +448,7 @@ export function importProfilesFromJson(input: string | unknown): ImportResult {
     try {
       parsed = JSON.parse(input);
     } catch {
-      throw new Error('Import failed: input is not valid JSON.');
+      throw new Error(t('importErrorInvalidJson'));
     }
   } else {
     parsed = input;
@@ -459,9 +456,7 @@ export function importProfilesFromJson(input: string | unknown): ImportResult {
 
   const format = detectImportFormat(parsed);
   if (format === 'vault') {
-    throw new Error(
-      'This file is an encrypted HeaderGuard vault (.headerguard.enc.json). Use the Encrypted Vault Decrypt tab with its passphrase.'
-    );
+    throw new Error(t('importErrorEncryptedVault'));
   }
   if (format === 'modheader') {
     return importModHeaderJson(parsed);
@@ -474,9 +469,7 @@ export function importProfilesFromJson(input: string | unknown): ImportResult {
     const profiles = rawList.map((p, i) => normalizeNativeProfile(p, i));
     const warnings: string[] = [];
     if (format === 'headerguard-redacted') {
-      warnings.push(
-        'Imported from a redacted bundle: sensitive header and auth values contain "<REDACTED>" placeholders that must be replaced before use.'
-      );
+      warnings.push(t('importWarnRedactedBundle'));
     }
 
     return {
@@ -502,7 +495,5 @@ export function importProfilesFromJson(input: string | unknown): ImportResult {
     };
   }
 
-  throw new Error(
-    'Unrecognized JSON format. Supported formats: legacy ModHeader JSON export or HeaderGuard JSON export.'
-  );
+  throw new Error(t('importErrorUnrecognizedFormat'));
 }

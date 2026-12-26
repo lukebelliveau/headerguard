@@ -8,6 +8,7 @@ import type {
   UrlScopeFilter,
 } from '../types/models';
 import { materializeAuthPreset } from './authPresets';
+import { t } from './i18n';
 import { sortProfilesByPriority } from './ruleCompiler';
 import { isValidHeaderName, normalizeResourceType } from './validation';
 
@@ -84,10 +85,10 @@ export function checkScopesOverlap(scopeA: UrlScopeFilter, scopeB: UrlScopeFilte
   const excA = scopeA.excludeDomains.map((d) => d.trim().toLowerCase()).filter(Boolean);
   const excB = scopeB.excludeDomains.map((d) => d.trim().toLowerCase()).filter(Boolean);
 
-  let domainSummary = 'All URLs';
+  let domainSummary = t('conflictAllUrls');
 
   if (incA.length === 0 && incB.length === 0) {
-    domainSummary = 'All URLs';
+    domainSummary = t('conflictAllUrls');
   } else if (incA.length === 0 && incB.length > 0) {
     const overlapping = incB.filter((d) => !isDomainExcluded(d, excA) && !isDomainExcluded(d, excB));
     if (overlapping.length === 0) {
@@ -133,7 +134,7 @@ export function checkScopesOverlap(scopeA: UrlScopeFilter, scopeB: UrlScopeFilte
     parts.push(`[${sharedTypesSummary}]`);
   }
   if (scopeA.urlFilter || scopeB.urlFilter || scopeA.regexFilter || scopeB.regexFilter) {
-    parts.push('(URL/regex filter overlap)');
+    parts.push(t('conflictUrlFilterOverlap'));
   }
 
   return {
@@ -213,11 +214,11 @@ function extractProfileTargets(profile: Profile): EffectiveTarget[] {
 function targetTypeLabel(type: ConflictTargetType): string {
   switch (type) {
     case 'requestHeader':
-      return 'request header';
+      return t('conflictTargetRequestHeader');
     case 'responseHeader':
-      return 'response header';
+      return t('conflictTargetResponseHeader');
     case 'queryParam':
-      return 'query parameter';
+      return t('conflictTargetQueryParam');
   }
 }
 
@@ -279,13 +280,26 @@ export function detectProfileConflicts(profiles: readonly Profile[]): ProfileCon
 
         const label = targetTypeLabel(highTarget.targetType);
         const message = bothAppend
-          ? `Both "${higher.profile.name}" and "${lower.profile.name}" append ${label} "${highTarget.displayName}" on ${overlap.summary}. Values will be combined in priority order.`
-          : `"${higher.profile.name}" (${highTarget.operation}) overrides "${lower.profile.name}" (${lowTarget.operation}) for ${label} "${highTarget.displayName}" on ${overlap.summary}.`;
+          ? t('conflictMessageBothAppend', [
+              higher.profile.name,
+              lower.profile.name,
+              label,
+              highTarget.displayName,
+              overlap.summary,
+            ])
+          : t('conflictMessageOverride', [
+              higher.profile.name,
+              highTarget.operation,
+              lower.profile.name,
+              lowTarget.operation,
+              label,
+              highTarget.displayName,
+              overlap.summary,
+            ]);
 
-        const suggestion =
-          bothAppend
-            ? 'Verify combined header values are intentional, or narrow domain scopes.'
-            : `Narrow URL/domain scopes, disable one profile, or adjust priority so the intended ${label} wins.`;
+        const suggestion = bothAppend
+          ? t('conflictSuggestionAppend')
+          : t('conflictSuggestionOverride', [label]);
 
         conflicts.push({
           id: `${higher.profile.id}::${lower.profile.id}::${compositeKey}`,

@@ -1,0 +1,734 @@
+{
+  "extName": {
+    "message": "HeaderGuard"
+  },
+  "extShortName": {
+    "message": "HeaderGuard"
+  },
+  "extDescription": {
+    "message": "Zero-ad, zero-telemetry HTTP header, query parameter, and auth profile switcher for Chrome and Edge."
+  },
+  "extActionTitle": {
+    "message": "HeaderGuard — HTTP Header & Auth Profile Switcher"
+  },
+  "popupTitle": {
+    "message": "HeaderGuard"
+  },
+  "optionsTitle": {
+    "message": "HeaderGuard — Settings"
+  },
+  "commonPaused": {
+    "message": "Paused"
+  },
+  "commonAllSites": {
+    "message": "All sites"
+  },
+  "commonClose": {
+    "message": "Close"
+  },
+  "commonAdd": {
+    "message": "Add"
+  },
+  "commonCopy": {
+    "message": "Copy"
+  },
+  "commonCopied": {
+    "message": "Copied $1"
+  },
+  "commonClipboardUnavailable": {
+    "message": "Clipboard unavailable"
+  },
+  "commonCopyJson": {
+    "message": "Copy JSON"
+  },
+  "commonHide": {
+    "message": "Hide"
+  },
+  "commonShow": {
+    "message": "Show"
+  },
+  "commonRemovedPlaceholder": {
+    "message": "(removed)"
+  },
+  "commonNoteOptional": {
+    "message": "Note (optional)"
+  },
+  "commonMerge": {
+    "message": "Merge"
+  },
+  "commonReplaceAll": {
+    "message": "Replace all"
+  },
+  "commonRequestHeaders": {
+    "message": "Request headers"
+  },
+  "commonResponseHeaders": {
+    "message": "Response headers"
+  },
+  "commonValuePlaceholder": {
+    "message": "Value"
+  },
+  "popupMasterSwitchAria": {
+    "message": "Global master switch"
+  },
+  "popupPauseAll": {
+    "message": "Pause all"
+  },
+  "popupResume": {
+    "message": "Resume"
+  },
+  "popupSettings": {
+    "message": "Settings"
+  },
+  "popupActiveProfileAria": {
+    "message": "Active profile"
+  },
+  "popupProfileOffOption": {
+    "message": "$1 (off)"
+  },
+  "popupDisableProfileTitle": {
+    "message": "Disable this profile"
+  },
+  "popupEnableProfileTitle": {
+    "message": "Enable this profile"
+  },
+  "popupToggleProfileAria": {
+    "message": "Toggle $1"
+  },
+  "popupNewProfileTitle": {
+    "message": "New profile"
+  },
+  "popupProfileOff": {
+    "message": "Profile off"
+  },
+  "popupMatchesHost": {
+    "message": "Matches $1"
+  },
+  "popupAllSitesHost": {
+    "message": "All sites ($1)"
+  },
+  "popupScopedSkips": {
+    "message": "Scoped to $1 — skips $2"
+  },
+  "popupOtherUrls": {
+    "message": "other URLs"
+  },
+  "popupOnlyThisSite": {
+    "message": "Only this site"
+  },
+  "popupMatchSite": {
+    "message": "Match site"
+  },
+  "popupTabRequest": {
+    "message": "Request"
+  },
+  "popupTabResponse": {
+    "message": "Response"
+  },
+  "popupTabAuth": {
+    "message": "Auth"
+  },
+  "popupTabQuery": {
+    "message": "Query"
+  },
+  "popupHeaderNamePlaceholder": {
+    "message": "Header name"
+  },
+  "popupCopyCurl": {
+    "message": "Copy cURL"
+  },
+  "popupCopiedCurlCount": {
+    "message": "Copied cURL ($1)"
+  },
+  "popupCopiedCurlNoHeaders": {
+    "message": "Copied cURL (no headers)"
+  },
+  "popupInvalidRuleOne": {
+    "message": "1 invalid rule"
+  },
+  "popupInvalidRulesMany": {
+    "message": "$1 invalid rules"
+  },
+  "popupNoActiveOverrides": {
+    "message": "No active overrides"
+  },
+  "popupOverrideOne": {
+    "message": "1 override active"
+  },
+  "popupOverridesMany": {
+    "message": "$1 overrides active"
+  },
+  "resourcePage": {
+    "message": "Page"
+  },
+  "resourceFetch": {
+    "message": "Fetch / XHR"
+  },
+  "resourceIframe": {
+    "message": "Iframe"
+  },
+  "resourceScript": {
+    "message": "Script"
+  },
+  "resourceStylesheet": {
+    "message": "CSS"
+  },
+  "resourceImage": {
+    "message": "Image"
+  },
+  "resourceFont": {
+    "message": "Font"
+  },
+  "resourceWebSocket": {
+    "message": "WebSocket"
+  },
+  "resourceMedia": {
+    "message": "Media"
+  },
+  "resourceOther": {
+    "message": "Other"
+  },
+  "optionsInvalidUrl": {
+    "message": "Invalid URL"
+  },
+  "optionsInvalidDomain": {
+    "message": "Invalid domain"
+  },
+  "optionsImportedSummary": {
+    "message": "Imported $1 profile(s) from $2."
+  },
+  "optionsPauseAllTitle": {
+    "message": "Pause all rules"
+  },
+  "optionsResumeRulesTitle": {
+    "message": "Resume rules"
+  },
+  "optionsToggleAria": {
+    "message": "Toggle HeaderGuard"
+  },
+  "optionsProfiles": {
+    "message": "Profiles"
+  },
+  "optionsNewProfile": {
+    "message": "New"
+  },
+  "optionsEnableProfileAria": {
+    "message": "Enable $1"
+  },
+  "optionsRulesActive": {
+    "message": "$1 / $2 rules active"
+  },
+  "optionsNoProfileSelected": {
+    "message": "No profile selected"
+  },
+  "optionsDuplicate": {
+    "message": "Duplicate"
+  },
+  "optionsDelete": {
+    "message": "Delete"
+  },
+  "optionsTabRules": {
+    "message": "Rules & Scope"
+  },
+  "optionsTabTransfer": {
+    "message": "Import / Export"
+  },
+  "optionsTabDebug": {
+    "message": "Debug"
+  },
+  "optionsName": {
+    "message": "Name"
+  },
+  "optionsPriority": {
+    "message": "Priority (higher wins conflicts)"
+  },
+  "optionsDescriptionPlaceholder": {
+    "message": "Description (optional)"
+  },
+  "optionsColorAria": {
+    "message": "Color $1"
+  },
+  "optionsDomainScopeTitle": {
+    "message": "Domain & URL scope"
+  },
+  "optionsDomainScopeHint": {
+    "message": "Empty applies to all sites"
+  },
+  "optionsIncludeDomains": {
+    "message": "Include domains"
+  },
+  "optionsExcludeDomains": {
+    "message": "Exclude domains"
+  },
+  "optionsUrlFilter": {
+    "message": "URL filter (optional)"
+  },
+  "optionsRegexFilter": {
+    "message": "RE2 regex filter (optional)"
+  },
+  "optionsResourceTypes": {
+    "message": "Resource types (none selected = all)"
+  },
+  "optionsImportTitle": {
+    "message": "Import from ModHeader or JSON"
+  },
+  "optionsImportHint": {
+    "message": "Paste or select a legacy ModHeader export or a HeaderGuard JSON file."
+  },
+  "optionsImportDetected": {
+    "message": "Detected $1: $2 profile(s), $3 request header(s), $4 response header(s)."
+  },
+  "optionsMergeProfiles": {
+    "message": "Merge profiles"
+  },
+  "optionsEncryptedTeamBundle": {
+    "message": "Encrypted team bundle"
+  },
+  "optionsEncryptedTeamDesc": {
+    "message": "Passphrase-encrypted AES-GCM bundle for sharing tokens safely across a team."
+  },
+  "optionsExportEncrypted": {
+    "message": "Export encrypted"
+  },
+  "optionsDecryptFile": {
+    "message": "Decrypt file"
+  },
+  "optionsRedactedJson": {
+    "message": "Redacted JSON"
+  },
+  "optionsRedactedDescPrefix": {
+    "message": "Replaces Authorization, Cookie, API keys, and tokens with "
+  },
+  "optionsRedactedDescSuffix": {
+    "message": "."
+  },
+  "optionsDownloadJson": {
+    "message": "Download JSON"
+  },
+  "optionsTestUrlTitle": {
+    "message": "Test URL & cURL export"
+  },
+  "optionsMatchingProfiles": {
+    "message": "Matching profiles: $1"
+  },
+  "optionsNone": {
+    "message": "None"
+  },
+  "optionsCompiledRulesTitle": {
+    "message": "Compiled declarativeNetRequest rules ($1)"
+  },
+  "optionsLabelRulesJson": {
+    "message": "rules JSON"
+  },
+  "optionsLabelRedactedJson": {
+    "message": "redacted JSON"
+  },
+  "authTitle": {
+    "message": "Authentication"
+  },
+  "authAddBearer": {
+    "message": "Bearer"
+  },
+  "authAddBasic": {
+    "message": "Basic"
+  },
+  "authAddApiKey": {
+    "message": "API key"
+  },
+  "authEmpty": {
+    "message": "No authentication headers configured."
+  },
+  "authKindBearer": {
+    "message": "Bearer token"
+  },
+  "authKindBasic": {
+    "message": "Basic auth"
+  },
+  "authKindApiKey": {
+    "message": "API key"
+  },
+  "authRemoveAria": {
+    "message": "Remove auth preset"
+  },
+  "authTokenPlaceholder": {
+    "message": "Token"
+  },
+  "authUsernamePlaceholder": {
+    "message": "Username"
+  },
+  "authPasswordPlaceholder": {
+    "message": "Password"
+  },
+  "authKeyValuePlaceholder": {
+    "message": "Key value"
+  },
+  "conflictHeaderTitle": {
+    "message": "Header conflict"
+  },
+  "conflictOverlapping": {
+    "message": "Overlapping profiles"
+  },
+  "conflictMoreInSettings": {
+    "message": "+$1 more in Settings"
+  },
+  "headerAddHeader": {
+    "message": "Add header"
+  },
+  "headerEmpty": {
+    "message": "No headers configured."
+  },
+  "headerEnableAria": {
+    "message": "Enable $1"
+  },
+  "headerFallbackName": {
+    "message": "header"
+  },
+  "headerOperationAria": {
+    "message": "Header operation"
+  },
+  "headerDeleteAria": {
+    "message": "Delete header rule"
+  },
+  "queryTitle": {
+    "message": "Query parameters"
+  },
+  "queryEmpty": {
+    "message": "No query parameter overrides."
+  },
+  "queryEnableAria": {
+    "message": "Enable query param $1"
+  },
+  "queryFallbackParam": {
+    "message": "param"
+  },
+  "queryOperationAria": {
+    "message": "Query param operation"
+  },
+  "queryKeyPlaceholder": {
+    "message": "key"
+  },
+  "queryValuePlaceholder": {
+    "message": "value"
+  },
+  "queryDeleteAria": {
+    "message": "Delete query param"
+  },
+  "queryAddParam": {
+    "message": "Add parameter"
+  },
+  "vaultPassphraseMin": {
+    "message": "Passphrase must be at least 8 characters."
+  },
+  "vaultPassphraseMismatch": {
+    "message": "Passphrases do not match."
+  },
+  "vaultSavedExport": {
+    "message": "Saved encrypted export ($1 profiles)."
+  },
+  "vaultSelectFile": {
+    "message": "Select or paste an encrypted .enc.json file."
+  },
+  "vaultEnterPassphrase": {
+    "message": "Enter the passphrase."
+  },
+  "vaultImported": {
+    "message": "Imported $1 profile(s)."
+  },
+  "vaultImportedWithNote": {
+    "message": "Imported $1 profile(s) — \"$2\"."
+  },
+  "vaultEncryptedExport": {
+    "message": "Encrypted export"
+  },
+  "vaultDecryptImport": {
+    "message": "Decrypt & import"
+  },
+  "vaultPassphraseLabel": {
+    "message": "Passphrase (8+ characters)"
+  },
+  "vaultConfirmPassphrase": {
+    "message": "Confirm passphrase"
+  },
+  "vaultNotePlaceholder": {
+    "message": "Staging profiles"
+  },
+  "vaultEncrypting": {
+    "message": "Encrypting…"
+  },
+  "vaultDownloadEncJson": {
+    "message": "Download .enc.json"
+  },
+  "vaultFileOrJson": {
+    "message": "File or JSON"
+  },
+  "vaultPassphrase": {
+    "message": "Passphrase"
+  },
+  "vaultDecrypting": {
+    "message": "Decrypting…"
+  },
+  "vaultImport": {
+    "message": "Import"
+  },
+  "validationHeaderNameEmpty": {
+    "message": "Header name cannot be empty."
+  },
+  "validationHeaderNameCrlf": {
+    "message": "Header name contains forbidden CR/LF characters."
+  },
+  "validationHeaderNameWhitespace": {
+    "message": "Header name cannot contain whitespace."
+  },
+  "validationHeaderNameChars": {
+    "message": "Header name \"$1\" contains characters outside RFC 7230 token syntax."
+  },
+  "validationHeaderValueCrlf": {
+    "message": "Header value contains forbidden CR/LF characters (CRLF injection blocked)."
+  },
+  "validationHeaderValueControl": {
+    "message": "Header value contains forbidden ASCII control characters or NUL bytes."
+  },
+  "validationQueryKeyEmpty": {
+    "message": "Query parameter key cannot be empty."
+  },
+  "validationQueryKeyControl": {
+    "message": "Query parameter key contains forbidden control characters."
+  },
+  "validationQueryValueControl": {
+    "message": "Query parameter value contains forbidden control characters."
+  },
+  "validationDomainEmpty": {
+    "message": "Domain cannot be empty."
+  },
+  "validationDomainInvalid": {
+    "message": "Invalid domain \"$1\". Use a bare hostname like \"api.example.com\" or \"localhost\"."
+  },
+  "validationRegexEmpty": {
+    "message": "Regex filter cannot be empty."
+  },
+  "validationRegexControl": {
+    "message": "Regex filter cannot contain CR, LF, or NUL bytes."
+  },
+  "validationRegexInvalidFallback": {
+    "message": "Invalid regular expression"
+  },
+  "validationRegexSyntax": {
+    "message": "Invalid regex syntax: $1"
+  },
+  "validationRegexBackreference": {
+    "message": "Backreference \"$1\" is not supported by Chrome/Edge RE2 regexFilter."
+  },
+  "validationRegexLookaround": {
+    "message": "Lookahead/lookbehind assertions are not supported by Chrome/Edge RE2 regexFilter."
+  },
+  "conflictTargetRequestHeader": {
+    "message": "request header"
+  },
+  "conflictTargetResponseHeader": {
+    "message": "response header"
+  },
+  "conflictTargetQueryParam": {
+    "message": "query parameter"
+  },
+  "conflictAllUrls": {
+    "message": "All URLs"
+  },
+  "conflictUrlFilterOverlap": {
+    "message": "(URL/regex filter overlap)"
+  },
+  "conflictMessageBothAppend": {
+    "message": "Both \"$1\" and \"$2\" append $3 \"$4\" on $5. Values will be combined in priority order."
+  },
+  "conflictMessageOverride": {
+    "message": "\"$1\" ($2) overrides \"$3\" ($4) for $5 \"$6\" on $7."
+  },
+  "conflictSuggestionAppend": {
+    "message": "Verify combined header values are intentional, or narrow domain scopes."
+  },
+  "conflictSuggestionOverride": {
+    "message": "Narrow URL/domain scopes, disable one profile, or adjust priority so the intended $1 wins."
+  },
+  "authErrorBearerMissingToken": {
+    "message": "Bearer Token preset is missing a token value."
+  },
+  "authErrorBasicMissing": {
+    "message": "Basic Auth preset requires a username or password."
+  },
+  "authErrorBasicCrlf": {
+    "message": "Basic Auth credentials cannot contain CR/LF characters."
+  },
+  "authErrorApiKeyMissingHeader": {
+    "message": "API Key preset requires a header name."
+  },
+  "authErrorApiKeyMissingValue": {
+    "message": "API Key preset requires an API key value."
+  },
+  "authCommentBearer": {
+    "message": "Auth Preset: Bearer Token"
+  },
+  "authCommentBasic": {
+    "message": "Auth Preset: Basic ($1)"
+  },
+  "authCommentApiKey": {
+    "message": "Auth Preset: $1"
+  },
+  "importWarnInvalidDomain": {
+    "message": "Profile \"$1\": skipped invalid domain filter \"$2\"."
+  },
+  "importWarnUnsupportedResourceType": {
+    "message": "Profile \"$1\": skipped unsupported resourceType filter \"$2\"."
+  },
+  "importWarnNegativeRegex": {
+    "message": "Profile \"$1\": MV3 declarativeNetRequest does not support negative regex exclusions (\"$2\"); narrow using Exclude Domains."
+  },
+  "importWarnIncompatibleRegex": {
+    "message": "Profile \"$1\": skipped incompatible regex filter \"$2\" ($3)."
+  },
+  "importWarnUnsupportedFilterType": {
+    "message": "Profile \"$1\": ModHeader filter type \"$2\" is not supported in MV3 declarativeNetRequest and was skipped."
+  },
+  "importWarnCombinedRegex": {
+    "message": "Profile \"$1\": combined $2 ModHeader URL regex filters into a single RE2 alternation regexFilter."
+  },
+  "importErrorModHeaderInvalidJson": {
+    "message": "ModHeader import failed: input is not valid JSON."
+  },
+  "importErrorNoModHeaderProfiles": {
+    "message": "No ModHeader profiles found. Expected an array of ModHeader profile objects with headers/respHeaders/filters."
+  },
+  "importDefaultModHeaderProfileName": {
+    "message": "Imported ModHeader Profile $1"
+  },
+  "importModHeaderDescription": {
+    "message": "Imported from ModHeader JSON"
+  },
+  "importDefaultProfileName": {
+    "message": "Imported Profile $1"
+  },
+  "importErrorInvalidJson": {
+    "message": "Import failed: input is not valid JSON."
+  },
+  "importErrorEncryptedVault": {
+    "message": "This file is an encrypted HeaderGuard vault (.headerguard.enc.json). Use the Encrypted Vault Decrypt tab with its passphrase."
+  },
+  "importWarnRedactedBundle": {
+    "message": "Imported from a redacted bundle: sensitive header and auth values contain \"<REDACTED>\" placeholders that must be replaced before use."
+  },
+  "importErrorUnrecognizedFormat": {
+    "message": "Unrecognized JSON format. Supported formats: legacy ModHeader JSON export or HeaderGuard JSON export."
+  },
+  "ruleInvalidHeaderNameFallback": {
+    "message": "Invalid header name \"$1\"."
+  },
+  "ruleHeaderValueError": {
+    "message": "Header \"$1\": $2"
+  },
+  "ruleIncludeDomainError": {
+    "message": "Include domain error: $1"
+  },
+  "ruleExcludeDomainError": {
+    "message": "Exclude domain error: $1"
+  },
+  "ruleMutuallyExclusiveFilters": {
+    "message": "Profile specifies both urlFilter and regexFilter, which are mutually exclusive in Manifest V3 declarativeNetRequest."
+  },
+  "ruleUrlFilterControlChars": {
+    "message": "urlFilter contains forbidden CR, LF, or NUL characters."
+  },
+  "ruleInvalidRegexFallback": {
+    "message": "Invalid RE2 regexFilter."
+  },
+  "ruleUnsupportedResourceType": {
+    "message": "Unsupported declarativeNetRequest resourceType \"$1\"."
+  },
+  "ruleInvalidQueryKeyFallback": {
+    "message": "Invalid query param key \"$1\"."
+  },
+  "ruleQueryValueError": {
+    "message": "Query param \"$1\": $2"
+  },
+  "ruleKindHeaders": {
+    "message": "headers"
+  },
+  "ruleKindQuery": {
+    "message": "query"
+  },
+  "ruleRegexQuotaExceeded": {
+    "message": "Regex rule quota ($1) exceeded; dropped $2 rule for \"$3\"."
+  },
+  "ruleDynamicQuotaExceeded": {
+    "message": "Dynamic rule quota ($1) exceeded; dropped $2 rule for \"$3\"."
+  },
+  "vaultErrorMalformedBase64": {
+    "message": "Malformed base64 encoding inside vault envelope."
+  },
+  "vaultErrorWebCryptoUnavailable": {
+    "message": "Web Crypto API (crypto.subtle) is unavailable in this runtime."
+  },
+  "vaultErrorPassphraseRequiredEncrypt": {
+    "message": "Passphrase is required to encrypt a HeaderGuard vault."
+  },
+  "vaultErrorPassphraseRequiredDecrypt": {
+    "message": "Passphrase is required to decrypt the vault."
+  },
+  "vaultErrorInvalidJson": {
+    "message": "Vault file is not valid JSON."
+  },
+  "vaultErrorInvalidFormat": {
+    "message": "Invalid or unsupported HeaderGuard encrypted vault format."
+  },
+  "vaultErrorInvalidParams": {
+    "message": "Vault cryptographic parameters are invalid or truncated."
+  },
+  "vaultErrorDecryptionFailed": {
+    "message": "Decryption failed: invalid passphrase or corrupted/tampered vault file."
+  },
+  "vaultErrorPayloadInvalidJson": {
+    "message": "Decrypted vault payload is not valid JSON."
+  },
+  "vaultErrorPayloadMissingProfiles": {
+    "message": "Decrypted vault payload does not contain a profiles array."
+  },
+  "defaultProfileName": {
+    "message": "Default"
+  },
+  "defaultNewProfileName": {
+    "message": "New Profile"
+  },
+  "profileDefaultName": {
+    "message": "Profile $1"
+  },
+  "profileCopyName": {
+    "message": "$1 (Copy)"
+  },
+  "badgePausedText": {
+    "message": "OFF"
+  },
+  "badgeTitlePaused": {
+    "message": "HeaderGuard — Paused (all rules suspended)"
+  },
+  "badgeTitleActive": {
+    "message": "HeaderGuard — $1 ($2)"
+  },
+  "badgeTitleProfilesOne": {
+    "message": "1 active profile"
+  },
+  "badgeTitleProfilesMany": {
+    "message": "$1 active profiles"
+  },
+  "badgeTitleRulesOne": {
+    "message": "1 DNR rule"
+  },
+  "badgeTitleRulesMany": {
+    "message": "$1 DNR rules"
+  },
+  "badgeTitleNoActiveRules": {
+    "message": "HeaderGuard — No active rules"
+  },
+  "badgeConflictOne": {
+    "message": "1 conflict detected"
+  },
+  "badgeConflictMany": {
+    "message": "$1 conflicts detected"
+  }
+}

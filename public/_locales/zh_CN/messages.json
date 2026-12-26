@@ -1,0 +1,734 @@
+{
+  "extName": {
+    "message": "HeaderGuard"
+  },
+  "extShortName": {
+    "message": "HeaderGuard"
+  },
+  "extDescription": {
+    "message": "零广告、零遥测的 HTTP 标头、查询参数与认证配置文件切换工具，适用于 Chrome 和 Edge。"
+  },
+  "extActionTitle": {
+    "message": "HeaderGuard — HTTP 标头与认证配置文件切换工具"
+  },
+  "popupTitle": {
+    "message": "HeaderGuard"
+  },
+  "optionsTitle": {
+    "message": "HeaderGuard — 设置"
+  },
+  "commonPaused": {
+    "message": "已暂停"
+  },
+  "commonAllSites": {
+    "message": "所有站点"
+  },
+  "commonClose": {
+    "message": "关闭"
+  },
+  "commonAdd": {
+    "message": "添加"
+  },
+  "commonCopy": {
+    "message": "复制"
+  },
+  "commonCopied": {
+    "message": "已复制 $1"
+  },
+  "commonClipboardUnavailable": {
+    "message": "剪贴板不可用"
+  },
+  "commonCopyJson": {
+    "message": "复制 JSON"
+  },
+  "commonHide": {
+    "message": "隐藏"
+  },
+  "commonShow": {
+    "message": "显示"
+  },
+  "commonRemovedPlaceholder": {
+    "message": "（已移除）"
+  },
+  "commonNoteOptional": {
+    "message": "备注（可选）"
+  },
+  "commonMerge": {
+    "message": "合并"
+  },
+  "commonReplaceAll": {
+    "message": "全部替换"
+  },
+  "commonRequestHeaders": {
+    "message": "请求标头"
+  },
+  "commonResponseHeaders": {
+    "message": "响应标头"
+  },
+  "commonValuePlaceholder": {
+    "message": "值"
+  },
+  "popupMasterSwitchAria": {
+    "message": "全局总开关"
+  },
+  "popupPauseAll": {
+    "message": "全部暂停"
+  },
+  "popupResume": {
+    "message": "恢复"
+  },
+  "popupSettings": {
+    "message": "设置"
+  },
+  "popupActiveProfileAria": {
+    "message": "当前配置文件"
+  },
+  "popupProfileOffOption": {
+    "message": "$1（已关闭）"
+  },
+  "popupDisableProfileTitle": {
+    "message": "禁用此配置文件"
+  },
+  "popupEnableProfileTitle": {
+    "message": "启用此配置文件"
+  },
+  "popupToggleProfileAria": {
+    "message": "切换 $1"
+  },
+  "popupNewProfileTitle": {
+    "message": "新建配置文件"
+  },
+  "popupProfileOff": {
+    "message": "配置文件已关闭"
+  },
+  "popupMatchesHost": {
+    "message": "匹配 $1"
+  },
+  "popupAllSitesHost": {
+    "message": "所有站点（$1）"
+  },
+  "popupScopedSkips": {
+    "message": "范围：$1 — 跳过 $2"
+  },
+  "popupOtherUrls": {
+    "message": "其他 URL"
+  },
+  "popupOnlyThisSite": {
+    "message": "仅此站点"
+  },
+  "popupMatchSite": {
+    "message": "匹配站点"
+  },
+  "popupTabRequest": {
+    "message": "请求"
+  },
+  "popupTabResponse": {
+    "message": "响应"
+  },
+  "popupTabAuth": {
+    "message": "认证"
+  },
+  "popupTabQuery": {
+    "message": "查询"
+  },
+  "popupHeaderNamePlaceholder": {
+    "message": "标头名称"
+  },
+  "popupCopyCurl": {
+    "message": "复制 cURL"
+  },
+  "popupCopiedCurlCount": {
+    "message": "已复制 cURL（$1）"
+  },
+  "popupCopiedCurlNoHeaders": {
+    "message": "已复制 cURL（无标头）"
+  },
+  "popupInvalidRuleOne": {
+    "message": "1 条无效规则"
+  },
+  "popupInvalidRulesMany": {
+    "message": "$1 条无效规则"
+  },
+  "popupNoActiveOverrides": {
+    "message": "没有生效的覆盖"
+  },
+  "popupOverrideOne": {
+    "message": "1 个覆盖生效"
+  },
+  "popupOverridesMany": {
+    "message": "$1 个覆盖生效"
+  },
+  "resourcePage": {
+    "message": "页面"
+  },
+  "resourceFetch": {
+    "message": "Fetch / XHR"
+  },
+  "resourceIframe": {
+    "message": "iframe"
+  },
+  "resourceScript": {
+    "message": "脚本"
+  },
+  "resourceStylesheet": {
+    "message": "CSS"
+  },
+  "resourceImage": {
+    "message": "图片"
+  },
+  "resourceFont": {
+    "message": "字体"
+  },
+  "resourceWebSocket": {
+    "message": "WebSocket"
+  },
+  "resourceMedia": {
+    "message": "媒体"
+  },
+  "resourceOther": {
+    "message": "其他"
+  },
+  "optionsInvalidUrl": {
+    "message": "无效 URL"
+  },
+  "optionsInvalidDomain": {
+    "message": "无效域名"
+  },
+  "optionsImportedSummary": {
+    "message": "已从 $2 导入 $1 个配置文件。"
+  },
+  "optionsPauseAllTitle": {
+    "message": "暂停所有规则"
+  },
+  "optionsResumeRulesTitle": {
+    "message": "恢复规则"
+  },
+  "optionsToggleAria": {
+    "message": "切换 HeaderGuard"
+  },
+  "optionsProfiles": {
+    "message": "配置文件"
+  },
+  "optionsNewProfile": {
+    "message": "新建"
+  },
+  "optionsEnableProfileAria": {
+    "message": "启用 $1"
+  },
+  "optionsRulesActive": {
+    "message": "$1 / $2 条规则生效"
+  },
+  "optionsNoProfileSelected": {
+    "message": "未选择配置文件"
+  },
+  "optionsDuplicate": {
+    "message": "复制"
+  },
+  "optionsDelete": {
+    "message": "删除"
+  },
+  "optionsTabRules": {
+    "message": "规则与范围"
+  },
+  "optionsTabTransfer": {
+    "message": "导入 / 导出"
+  },
+  "optionsTabDebug": {
+    "message": "调试"
+  },
+  "optionsName": {
+    "message": "名称"
+  },
+  "optionsPriority": {
+    "message": "优先级（数值越高越优先）"
+  },
+  "optionsDescriptionPlaceholder": {
+    "message": "描述（可选）"
+  },
+  "optionsColorAria": {
+    "message": "颜色 $1"
+  },
+  "optionsDomainScopeTitle": {
+    "message": "域名与 URL 范围"
+  },
+  "optionsDomainScopeHint": {
+    "message": "留空则应用于所有站点"
+  },
+  "optionsIncludeDomains": {
+    "message": "包含域名"
+  },
+  "optionsExcludeDomains": {
+    "message": "排除域名"
+  },
+  "optionsUrlFilter": {
+    "message": "URL 过滤器（可选）"
+  },
+  "optionsRegexFilter": {
+    "message": "RE2 正则过滤器（可选）"
+  },
+  "optionsResourceTypes": {
+    "message": "资源类型（未选择 = 全部）"
+  },
+  "optionsImportTitle": {
+    "message": "从 ModHeader 或 JSON 导入"
+  },
+  "optionsImportHint": {
+    "message": "粘贴或选择旧版 ModHeader 导出文件或 HeaderGuard JSON 文件。"
+  },
+  "optionsImportDetected": {
+    "message": "检测到 $1：$2 个配置文件、$3 个请求标头、$4 个响应标头。"
+  },
+  "optionsMergeProfiles": {
+    "message": "合并配置文件"
+  },
+  "optionsEncryptedTeamBundle": {
+    "message": "加密团队包"
+  },
+  "optionsEncryptedTeamDesc": {
+    "message": "使用口令加密的 AES-GCM 包，可在团队内安全共享令牌。"
+  },
+  "optionsExportEncrypted": {
+    "message": "导出加密文件"
+  },
+  "optionsDecryptFile": {
+    "message": "解密文件"
+  },
+  "optionsRedactedJson": {
+    "message": "已脱敏 JSON"
+  },
+  "optionsRedactedDescPrefix": {
+    "message": "将 Authorization、Cookie、API 密钥和令牌替换为 "
+  },
+  "optionsRedactedDescSuffix": {
+    "message": "。"
+  },
+  "optionsDownloadJson": {
+    "message": "下载 JSON"
+  },
+  "optionsTestUrlTitle": {
+    "message": "测试 URL 与 cURL 导出"
+  },
+  "optionsMatchingProfiles": {
+    "message": "匹配的配置文件：$1"
+  },
+  "optionsNone": {
+    "message": "无"
+  },
+  "optionsCompiledRulesTitle": {
+    "message": "已编译的 declarativeNetRequest 规则（$1）"
+  },
+  "optionsLabelRulesJson": {
+    "message": "规则 JSON"
+  },
+  "optionsLabelRedactedJson": {
+    "message": "脱敏 JSON"
+  },
+  "authTitle": {
+    "message": "认证"
+  },
+  "authAddBearer": {
+    "message": "Bearer"
+  },
+  "authAddBasic": {
+    "message": "Basic"
+  },
+  "authAddApiKey": {
+    "message": "API 密钥"
+  },
+  "authEmpty": {
+    "message": "未配置认证标头。"
+  },
+  "authKindBearer": {
+    "message": "Bearer 令牌"
+  },
+  "authKindBasic": {
+    "message": "Basic 认证"
+  },
+  "authKindApiKey": {
+    "message": "API 密钥"
+  },
+  "authRemoveAria": {
+    "message": "移除认证预设"
+  },
+  "authTokenPlaceholder": {
+    "message": "令牌"
+  },
+  "authUsernamePlaceholder": {
+    "message": "用户名"
+  },
+  "authPasswordPlaceholder": {
+    "message": "密码"
+  },
+  "authKeyValuePlaceholder": {
+    "message": "密钥值"
+  },
+  "conflictHeaderTitle": {
+    "message": "标头冲突"
+  },
+  "conflictOverlapping": {
+    "message": "配置文件重叠"
+  },
+  "conflictMoreInSettings": {
+    "message": "另有 $1 项，请在设置中查看"
+  },
+  "headerAddHeader": {
+    "message": "添加标头"
+  },
+  "headerEmpty": {
+    "message": "未配置标头。"
+  },
+  "headerEnableAria": {
+    "message": "启用 $1"
+  },
+  "headerFallbackName": {
+    "message": "标头"
+  },
+  "headerOperationAria": {
+    "message": "标头操作"
+  },
+  "headerDeleteAria": {
+    "message": "删除标头规则"
+  },
+  "queryTitle": {
+    "message": "查询参数"
+  },
+  "queryEmpty": {
+    "message": "没有查询参数覆盖。"
+  },
+  "queryEnableAria": {
+    "message": "启用查询参数 $1"
+  },
+  "queryFallbackParam": {
+    "message": "参数"
+  },
+  "queryOperationAria": {
+    "message": "查询参数操作"
+  },
+  "queryKeyPlaceholder": {
+    "message": "键"
+  },
+  "queryValuePlaceholder": {
+    "message": "值"
+  },
+  "queryDeleteAria": {
+    "message": "删除查询参数"
+  },
+  "queryAddParam": {
+    "message": "添加参数"
+  },
+  "vaultPassphraseMin": {
+    "message": "口令至少需要 8 个字符。"
+  },
+  "vaultPassphraseMismatch": {
+    "message": "两次输入的口令不一致。"
+  },
+  "vaultSavedExport": {
+    "message": "已保存加密导出（$1 个配置文件）。"
+  },
+  "vaultSelectFile": {
+    "message": "选择或粘贴加密的 .enc.json 文件。"
+  },
+  "vaultEnterPassphrase": {
+    "message": "请输入口令。"
+  },
+  "vaultImported": {
+    "message": "已导入 $1 个配置文件。"
+  },
+  "vaultImportedWithNote": {
+    "message": "已导入 $1 个配置文件 —“$2”。"
+  },
+  "vaultEncryptedExport": {
+    "message": "加密导出"
+  },
+  "vaultDecryptImport": {
+    "message": "解密并导入"
+  },
+  "vaultPassphraseLabel": {
+    "message": "口令（至少 8 个字符）"
+  },
+  "vaultConfirmPassphrase": {
+    "message": "确认口令"
+  },
+  "vaultNotePlaceholder": {
+    "message": "预发布环境配置文件"
+  },
+  "vaultEncrypting": {
+    "message": "正在加密…"
+  },
+  "vaultDownloadEncJson": {
+    "message": "下载 .enc.json"
+  },
+  "vaultFileOrJson": {
+    "message": "文件或 JSON"
+  },
+  "vaultPassphrase": {
+    "message": "口令"
+  },
+  "vaultDecrypting": {
+    "message": "正在解密…"
+  },
+  "vaultImport": {
+    "message": "导入"
+  },
+  "validationHeaderNameEmpty": {
+    "message": "标头名称不能为空。"
+  },
+  "validationHeaderNameCrlf": {
+    "message": "标头名称包含禁止的 CR/LF 字符。"
+  },
+  "validationHeaderNameWhitespace": {
+    "message": "标头名称不能包含空白字符。"
+  },
+  "validationHeaderNameChars": {
+    "message": "标头名称“$1”包含 RFC 7230 token 语法之外的字符。"
+  },
+  "validationHeaderValueCrlf": {
+    "message": "标头值包含禁止的 CR/LF 字符（已阻止 CRLF 注入）。"
+  },
+  "validationHeaderValueControl": {
+    "message": "标头值包含禁止的 ASCII 控制字符或 NUL 字节。"
+  },
+  "validationQueryKeyEmpty": {
+    "message": "查询参数键不能为空。"
+  },
+  "validationQueryKeyControl": {
+    "message": "查询参数键包含禁止的控制字符。"
+  },
+  "validationQueryValueControl": {
+    "message": "查询参数值包含禁止的控制字符。"
+  },
+  "validationDomainEmpty": {
+    "message": "域名不能为空。"
+  },
+  "validationDomainInvalid": {
+    "message": "无效域名“$1”。请使用 \"api.example.com\" 或 \"localhost\" 这样的裸主机名。"
+  },
+  "validationRegexEmpty": {
+    "message": "正则过滤器不能为空。"
+  },
+  "validationRegexControl": {
+    "message": "正则过滤器不能包含 CR、LF 或 NUL 字节。"
+  },
+  "validationRegexInvalidFallback": {
+    "message": "无效的正则表达式"
+  },
+  "validationRegexSyntax": {
+    "message": "正则语法无效：$1"
+  },
+  "validationRegexBackreference": {
+    "message": "Chrome/Edge 的 RE2 regexFilter 不支持反向引用“$1”。"
+  },
+  "validationRegexLookaround": {
+    "message": "Chrome/Edge 的 RE2 regexFilter 不支持前瞻/后顾断言。"
+  },
+  "conflictTargetRequestHeader": {
+    "message": "请求标头"
+  },
+  "conflictTargetResponseHeader": {
+    "message": "响应标头"
+  },
+  "conflictTargetQueryParam": {
+    "message": "查询参数"
+  },
+  "conflictAllUrls": {
+    "message": "所有 URL"
+  },
+  "conflictUrlFilterOverlap": {
+    "message": "（URL/正则过滤器重叠）"
+  },
+  "conflictMessageBothAppend": {
+    "message": "\"$1\" 和 \"$2\" 都会在 $5 上追加（append）$3“$4”。值将按优先级顺序合并。"
+  },
+  "conflictMessageOverride": {
+    "message": "\"$1\"（$2）在 $7 上覆盖 \"$3\"（$4）的 $5“$6”。"
+  },
+  "conflictSuggestionAppend": {
+    "message": "请确认合并后的标头值符合预期，或缩小域名范围。"
+  },
+  "conflictSuggestionOverride": {
+    "message": "请缩小 URL/域名范围、禁用其中一个配置文件，或调整优先级，使预期的 $1 生效。"
+  },
+  "authErrorBearerMissingToken": {
+    "message": "Bearer 令牌预设缺少令牌值。"
+  },
+  "authErrorBasicMissing": {
+    "message": "Basic 认证预设需要用户名或密码。"
+  },
+  "authErrorBasicCrlf": {
+    "message": "Basic 认证凭据不能包含 CR/LF 字符。"
+  },
+  "authErrorApiKeyMissingHeader": {
+    "message": "API 密钥预设需要标头名称。"
+  },
+  "authErrorApiKeyMissingValue": {
+    "message": "API 密钥预设需要 API 密钥值。"
+  },
+  "authCommentBearer": {
+    "message": "认证预设：Bearer 令牌"
+  },
+  "authCommentBasic": {
+    "message": "认证预设：Basic（$1）"
+  },
+  "authCommentApiKey": {
+    "message": "认证预设：$1"
+  },
+  "importWarnInvalidDomain": {
+    "message": "配置文件“$1”：已跳过无效域名过滤器“$2”。"
+  },
+  "importWarnUnsupportedResourceType": {
+    "message": "配置文件“$1”：已跳过不支持的 resourceType 过滤器“$2”。"
+  },
+  "importWarnNegativeRegex": {
+    "message": "配置文件“$1”：MV3 declarativeNetRequest 不支持否定正则排除（“$2”）；请使用“排除域名”缩小范围。"
+  },
+  "importWarnIncompatibleRegex": {
+    "message": "配置文件“$1”：已跳过不兼容的正则过滤器“$2”（$3）。"
+  },
+  "importWarnUnsupportedFilterType": {
+    "message": "配置文件“$1”：ModHeader 过滤器类型“$2”在 MV3 declarativeNetRequest 中不受支持，已跳过。"
+  },
+  "importWarnCombinedRegex": {
+    "message": "配置文件“$1”：已将 $2 个 ModHeader URL 正则过滤器合并为单个 RE2 交替 regexFilter。"
+  },
+  "importErrorModHeaderInvalidJson": {
+    "message": "ModHeader 导入失败：输入不是有效的 JSON。"
+  },
+  "importErrorNoModHeaderProfiles": {
+    "message": "未找到 ModHeader 配置文件。应提供包含 headers/respHeaders/filters 的 ModHeader 配置文件对象数组。"
+  },
+  "importDefaultModHeaderProfileName": {
+    "message": "导入的 ModHeader 配置文件 $1"
+  },
+  "importModHeaderDescription": {
+    "message": "从 ModHeader JSON 导入"
+  },
+  "importDefaultProfileName": {
+    "message": "导入的配置文件 $1"
+  },
+  "importErrorInvalidJson": {
+    "message": "导入失败：输入不是有效的 JSON。"
+  },
+  "importErrorEncryptedVault": {
+    "message": "此文件是加密的 HeaderGuard 保险库（.headerguard.enc.json）。请使用加密保险库解密选项卡并输入口令。"
+  },
+  "importWarnRedactedBundle": {
+    "message": "已从脱敏包导入：敏感标头和认证值包含“<REDACTED>”占位符，使用前必须替换。"
+  },
+  "importErrorUnrecognizedFormat": {
+    "message": "无法识别的 JSON 格式。支持的格式：旧版 ModHeader JSON 导出或 HeaderGuard JSON 导出。"
+  },
+  "ruleInvalidHeaderNameFallback": {
+    "message": "无效的标头名称“$1”。"
+  },
+  "ruleHeaderValueError": {
+    "message": "标头“$1”：$2"
+  },
+  "ruleIncludeDomainError": {
+    "message": "包含域名错误：$1"
+  },
+  "ruleExcludeDomainError": {
+    "message": "排除域名错误：$1"
+  },
+  "ruleMutuallyExclusiveFilters": {
+    "message": "配置文件同时指定了 urlFilter 和 regexFilter，但在 Manifest V3 declarativeNetRequest 中二者互斥。"
+  },
+  "ruleUrlFilterControlChars": {
+    "message": "urlFilter 包含禁止的 CR、LF 或 NUL 字符。"
+  },
+  "ruleInvalidRegexFallback": {
+    "message": "无效的 RE2 regexFilter。"
+  },
+  "ruleUnsupportedResourceType": {
+    "message": "不支持的 declarativeNetRequest resourceType“$1”。"
+  },
+  "ruleInvalidQueryKeyFallback": {
+    "message": "无效的查询参数键“$1”。"
+  },
+  "ruleQueryValueError": {
+    "message": "查询参数“$1”：$2"
+  },
+  "ruleKindHeaders": {
+    "message": "标头"
+  },
+  "ruleKindQuery": {
+    "message": "查询"
+  },
+  "ruleRegexQuotaExceeded": {
+    "message": "超出正则规则配额（$1）；已丢弃“$3”的$2规则。"
+  },
+  "ruleDynamicQuotaExceeded": {
+    "message": "超出动态规则配额（$1）；已丢弃“$3”的$2规则。"
+  },
+  "vaultErrorMalformedBase64": {
+    "message": "保险库信封内的 base64 编码格式错误。"
+  },
+  "vaultErrorWebCryptoUnavailable": {
+    "message": "此运行时中 Web Crypto API（crypto.subtle）不可用。"
+  },
+  "vaultErrorPassphraseRequiredEncrypt": {
+    "message": "加密 HeaderGuard 保险库需要口令。"
+  },
+  "vaultErrorPassphraseRequiredDecrypt": {
+    "message": "解密保险库需要口令。"
+  },
+  "vaultErrorInvalidJson": {
+    "message": "保险库文件不是有效的 JSON。"
+  },
+  "vaultErrorInvalidFormat": {
+    "message": "无效或不支持的 HeaderGuard 加密保险库格式。"
+  },
+  "vaultErrorInvalidParams": {
+    "message": "保险库加密参数无效或被截断。"
+  },
+  "vaultErrorDecryptionFailed": {
+    "message": "解密失败：口令无效或保险库文件已损坏/被篡改。"
+  },
+  "vaultErrorPayloadInvalidJson": {
+    "message": "解密后的保险库负载不是有效的 JSON。"
+  },
+  "vaultErrorPayloadMissingProfiles": {
+    "message": "解密后的保险库负载不包含 profiles 数组。"
+  },
+  "defaultProfileName": {
+    "message": "默认"
+  },
+  "defaultNewProfileName": {
+    "message": "新建配置文件"
+  },
+  "profileDefaultName": {
+    "message": "配置文件 $1"
+  },
+  "profileCopyName": {
+    "message": "$1（副本）"
+  },
+  "badgePausedText": {
+    "message": "停用"
+  },
+  "badgeTitlePaused": {
+    "message": "HeaderGuard — 已暂停（所有规则已停用）"
+  },
+  "badgeTitleActive": {
+    "message": "HeaderGuard — $1（$2）"
+  },
+  "badgeTitleProfilesOne": {
+    "message": "1 个活跃配置文件"
+  },
+  "badgeTitleProfilesMany": {
+    "message": "$1 个活跃配置文件"
+  },
+  "badgeTitleRulesOne": {
+    "message": "1 条 DNR 规则"
+  },
+  "badgeTitleRulesMany": {
+    "message": "$1 条 DNR 规则"
+  },
+  "badgeTitleNoActiveRules": {
+    "message": "HeaderGuard — 没有生效的规则"
+  },
+  "badgeConflictOne": {
+    "message": "检测到 1 个冲突"
+  },
+  "badgeConflictMany": {
+    "message": "检测到 $1 个冲突"
+  }
+}

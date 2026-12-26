@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "HeaderGuard",
-  "short_name": "HeaderGuard",
+  "default_locale": "en",
+  "name": "__MSG_extName__",
+  "short_name": "__MSG_extShortName__",
   "version": "1.0.0",
-  "description": "Zero-ad, zero-telemetry HTTP header, query parameter, and auth profile switcher built on Manifest V3 declarativeNetRequest.",
+  "description": "__MSG_extDescription__",
   "minimum_chrome_version": "105",
   "permissions": [
     "declarativeNetRequest",
@@ -18,7 +19,7 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "HeaderGuard — HTTP Header & Auth Profile Switcher",
+    "default_title": "__MSG_extActionTitle__",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",

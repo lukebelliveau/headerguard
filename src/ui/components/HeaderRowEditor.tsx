@@ -2,6 +2,7 @@ import React from 'react';
 import { createId } from '../../core/defaults';
 import { validateHeaderName, validateHeaderValue } from '../../core/validation';
 import type { HeaderOperation, HeaderRule } from '../../types/models';
+import { t } from '../i18n';
 
 interface HeaderRowEditorProps {
   title: string;
@@ -20,7 +21,7 @@ export const HeaderRowEditor: React.FC<HeaderRowEditorProps> = ({
   compact = false,
   hideTitle = false,
   namePlaceholder = 'Header-Name',
-  valuePlaceholder = 'Value',
+  valuePlaceholder = t('commonValuePlaceholder'),
 }) => {
   const addRow = () => {
     onChange([
@@ -49,14 +50,14 @@ export const HeaderRowEditor: React.FC<HeaderRowEditorProps> = ({
         <div className="section-head">
           <span className="section-title">{title}</span>
           <button type="button" className="btn btn-xs" onClick={addRow}>
-            + Add
+            + {t('commonAdd')}
           </button>
         </div>
       )}
 
       {headers.length === 0 ? (
         <div className="dim" style={{ fontSize: 12, padding: '6px 0' }}>
-          No headers configured.
+          {t('headerEmpty')}
         </div>
       ) : (
         headers.map((hdr) => {
@@ -74,14 +75,14 @@ export const HeaderRowEditor: React.FC<HeaderRowEditorProps> = ({
                 type="checkbox"
                 checked={hdr.enabled}
                 onChange={(e) => updateRow(hdr.id, { enabled: e.target.checked })}
-                aria-label={`Enable ${hdr.name || 'header'}`}
+                aria-label={t('headerEnableAria', [hdr.name || t('headerFallbackName')])}
               />
               <select
                 value={hdr.operation}
                 onChange={(e) =>
                   updateRow(hdr.id, { operation: e.target.value as HeaderOperation })
                 }
-                aria-label="Header operation"
+                aria-label={t('headerOperationAria')}
               >
                 <option value="set">set</option>
                 <option value="append">append</option>
@@ -97,7 +98,9 @@ export const HeaderRowEditor: React.FC<HeaderRowEditorProps> = ({
               <input
                 type="text"
                 className={`mono ${!valCheck.valid ? 'invalid' : ''}`}
-                placeholder={hdr.operation === 'remove' ? '(removed)' : valuePlaceholder}
+                placeholder={
+                  hdr.operation === 'remove' ? t('commonRemovedPlaceholder') : valuePlaceholder
+                }
                 disabled={hdr.operation === 'remove'}
                 value={hdr.operation === 'remove' ? '' : hdr.value}
                 onChange={(e) => updateRow(hdr.id, { value: e.target.value })}
@@ -106,7 +109,7 @@ export const HeaderRowEditor: React.FC<HeaderRowEditorProps> = ({
                 type="button"
                 className="btn btn-ghost btn-xs"
                 onClick={() => removeRow(hdr.id)}
-                aria-label="Delete header rule"
+                aria-label={t('headerDeleteAria')}
               >
                 ×
               </button>
@@ -115,7 +118,7 @@ export const HeaderRowEditor: React.FC<HeaderRowEditorProps> = ({
                 <input
                   type="text"
                   className="rule-comment-row"
-                  placeholder="Note (optional)"
+                  placeholder={t('commonNoteOptional')}
                   value={hdr.comment}
                   onChange={(e) => updateRow(hdr.id, { comment: e.target.value })}
                 />
@@ -132,7 +135,7 @@ export const HeaderRowEditor: React.FC<HeaderRowEditorProps> = ({
       {hideTitle && (
         <div style={{ marginTop: 6 }}>
           <button type="button" className="btn-link" onClick={addRow}>
-            + Add header
+            + {t('headerAddHeader')}
           </button>
         </div>
       )}

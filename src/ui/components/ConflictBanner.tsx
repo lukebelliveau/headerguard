@@ -1,5 +1,6 @@
 import React from 'react';
 import type { ProfileConflict } from '../../types/models';
+import { t } from '../i18n';
 
 interface ConflictBannerProps {
   conflicts: ProfileConflict[];
@@ -19,7 +20,7 @@ export const ConflictBanner: React.FC<ConflictBannerProps> = ({ conflicts, compa
       aria-live="polite"
     >
       <div className="conflict-title">
-        {hasError ? 'Header conflict' : 'Overlapping profiles'} ({conflicts.length})
+        {hasError ? t('conflictHeaderTitle') : t('conflictOverlapping')} ({conflicts.length})
       </div>
       {shown.map((conflict) => (
         <div key={conflict.id} className="conflict-item">
@@ -29,7 +30,7 @@ export const ConflictBanner: React.FC<ConflictBannerProps> = ({ conflicts, compa
       ))}
       {compact && conflicts.length > shown.length && (
         <div className="conflict-suggestion">
-          +{conflicts.length - shown.length} more in Settings
+          {t('conflictMoreInSettings', [String(conflicts.length - shown.length)])}
         </div>
       )}
     </div>

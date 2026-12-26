@@ -11,20 +11,21 @@ import { HeaderRowEditor } from '../ui/components/HeaderRowEditor';
 import { QueryParamRowEditor } from '../ui/components/QueryParamRowEditor';
 import { VaultModal } from '../ui/components/VaultModal';
 import { useHeaderGuardState } from '../ui/hooks/useHeaderGuardState';
+import { t, type MessageKey } from '../ui/i18n';
 
 type WorkspaceTab = 'profile' | 'transfer' | 'debug';
 
-const RESOURCE_TYPE_OPTIONS: Array<{ value: DnrResourceType; label: string }> = [
-  { value: 'main_frame', label: 'Page' },
-  { value: 'xmlhttprequest', label: 'Fetch / XHR' },
-  { value: 'sub_frame', label: 'Iframe' },
-  { value: 'script', label: 'Script' },
-  { value: 'stylesheet', label: 'CSS' },
-  { value: 'image', label: 'Image' },
-  { value: 'font', label: 'Font' },
-  { value: 'websocket', label: 'WebSocket' },
-  { value: 'media', label: 'Media' },
-  { value: 'other', label: 'Other' },
+const RESOURCE_TYPE_OPTIONS: Array<{ value: DnrResourceType; labelKey: MessageKey }> = [
+  { value: 'main_frame', labelKey: 'resourcePage' },
+  { value: 'xmlhttprequest', labelKey: 'resourceFetch' },
+  { value: 'sub_frame', labelKey: 'resourceIframe' },
+  { value: 'script', labelKey: 'resourceScript' },
+  { value: 'stylesheet', labelKey: 'resourceStylesheet' },
+  { value: 'image', labelKey: 'resourceImage' },
+  { value: 'font', labelKey: 'resourceFont' },
+  { value: 'websocket', labelKey: 'resourceWebSocket' },
+  { value: 'media', labelKey: 'resourceMedia' },
+  { value: 'other', labelKey: 'resourceOther' },
 ];
 
 function downloadJson(filename: string, data: unknown): void {
@@ -91,7 +92,7 @@ export const OptionsApp: React.FC = () => {
       return {
         curl: null,
         fetchSnippet: null,
-        error: err instanceof Error ? err.message : 'Invalid URL',
+        error: err instanceof Error ? err.message : t('optionsInvalidUrl'),
       };
     }
   }, [curlUrl, curlMethod, state.globalEnabled, state.profiles]);
@@ -102,7 +103,7 @@ export const OptionsApp: React.FC = () => {
     const normalized = normalizeDomain(raw);
     const check = validateDomain(normalized);
     if (!check.valid) {
-      setDomainError(check.error ?? 'Invalid domain');
+      setDomainError(check.error ?? t('optionsInvalidDomain'));
       return;
     }
     setDomainError(null);
@@ -184,7 +185,10 @@ export const OptionsApp: React.FC = () => {
     if (!importPreview) return;
     importProfiles(importPreview.profiles, mode);
     setImportNotice(
-      `Imported ${importPreview.stats.profileCount} profile(s) from ${importPreview.sourceFormat}.`
+      t('optionsImportedSummary', [
+        String(importPreview.stats.profileCount),
+        importPreview.sourceFormat,
+      ])
     );
     setImportPreview(null);
     setImportText('');
@@ -193,10 +197,10 @@ export const OptionsApp: React.FC = () => {
   const copyText = async (text: string, label: string) => {
     try {
       await navigator.clipboard.writeText(text);
-      setCopyFeedback(`Copied ${label}`);
+      setCopyFeedback(t('commonCopied', [label]));
       setTimeout(() => setCopyFeedback(null), 2000);
     } catch {
-      setCopyFeedback('Clipboard unavailable');
+      setCopyFeedback(t('commonClipboardUnavailable'));
       setTimeout(() => setCopyFeedback(null), 2000);
     }
   };
@@ -215,8 +219,8 @@ export const OptionsApp: React.FC = () => {
             type="button"
             className={`toggle ${state.globalEnabled ? 'on' : ''}`}
             onClick={() => setGlobalEnabled(!state.globalEnabled)}
-            title={state.globalEnabled ? 'Pause all rules' : 'Resume rules'}
-            aria-label="Toggle HeaderGuard"
+            title={state.globalEnabled ? t('optionsPauseAllTitle') : t('optionsResumeRulesTitle')}
+            aria-label={t('optionsToggleAria')}
           >
             <span className="toggle-knob" />
           </button>
@@ -224,10 +228,10 @@ export const OptionsApp: React.FC = () => {
 
         <div className="section-head" style={{ marginBottom: 0, padding: '0 4px' }}>
           <span className="muted" style={{ fontSize: 11.5, fontWeight: 500 }}>
-            Profiles
+            {t('optionsProfiles')}
           </span>
           <button type="button" className="btn-link" onClick={() => addProfile()}>
-            + New
+            + {t('optionsNewProfile')}
           </button>
         </div>
 
@@ -249,7 +253,7 @@ export const OptionsApp: React.FC = () => {
                     e.stopPropagation();
                     toggleProfile(profile.id);
                   }}
-                  aria-label={`Enable ${profile.name}`}
+                  aria-label={t('optionsEnableProfileAria', [profile.name])}
                 >
                   <span className="toggle-knob" />
                 </button>
@@ -260,8 +264,11 @@ export const OptionsApp: React.FC = () => {
 
         <div className="dim" style={{ fontSize: 11, padding: '8px 4px 0', borderTop: '1px solid var(--border)' }}>
           {state.globalEnabled
-            ? `${compiled.stats.totalRules} / ${compiled.stats.maxDynamicRules} rules active`
-            : 'Paused'}
+            ? t('optionsRulesActive', [
+                String(compiled.stats.totalRules),
+                String(compiled.stats.maxDynamicRules),
+              ])
+            : t('commonPaused')}
         </div>
       </aside>
 
@@ -274,7 +281,7 @@ export const OptionsApp: React.FC = () => {
                 <strong style={{ fontSize: 14 }}>{selectedProfile.name}</strong>
               </>
             ) : (
-              <strong>No profile selected</strong>
+              <strong>{t('optionsNoProfileSelected')}</strong>
             )}
           </div>
 
@@ -287,14 +294,14 @@ export const OptionsApp: React.FC = () => {
                   className="btn btn-xs"
                   onClick={() => duplicateProfile(selectedProfile.id)}
                 >
-                  Duplicate
+                  {t('optionsDuplicate')}
                 </button>
                 <button
                   type="button"
                   className="btn btn-danger btn-xs"
                   onClick={() => deleteProfile(selectedProfile.id)}
                 >
-                  Delete
+                  {t('optionsDelete')}
                 </button>
               </>
             )}
@@ -307,21 +314,21 @@ export const OptionsApp: React.FC = () => {
             className={`tab-btn ${tab === 'profile' ? 'active' : ''}`}
             onClick={() => setTab('profile')}
           >
-            Rules &amp; Scope
+            {t('optionsTabRules')}
           </button>
           <button
             type="button"
             className={`tab-btn ${tab === 'transfer' ? 'active' : ''}`}
             onClick={() => setTab('transfer')}
           >
-            Import / Export
+            {t('optionsTabTransfer')}
           </button>
           <button
             type="button"
             className={`tab-btn ${tab === 'debug' ? 'active' : ''}`}
             onClick={() => setTab('debug')}
           >
-            Debug
+            {t('optionsTabDebug')}
           </button>
         </nav>
 
@@ -333,7 +340,7 @@ export const OptionsApp: React.FC = () => {
               <section className="section-block">
                 <div className="grid-2">
                   <div className="field-group" style={{ marginBottom: 0 }}>
-                    <label className="field-label">Name</label>
+                    <label className="field-label">{t('optionsName')}</label>
                     <input
                       type="text"
                       value={selectedProfile.name}
@@ -343,7 +350,7 @@ export const OptionsApp: React.FC = () => {
                     />
                   </div>
                   <div className="field-group" style={{ marginBottom: 0 }}>
-                    <label className="field-label">Priority (higher wins conflicts)</label>
+                    <label className="field-label">{t('optionsPriority')}</label>
                     <input
                       type="number"
                       min={1}
@@ -362,7 +369,7 @@ export const OptionsApp: React.FC = () => {
                   <input
                     type="text"
                     style={{ flex: 1 }}
-                    placeholder="Description (optional)"
+                    placeholder={t('optionsDescriptionPlaceholder')}
                     value={selectedProfile.description ?? ''}
                     onChange={(e) =>
                       updateProfile(selectedProfile.id, (p) => ({
@@ -381,7 +388,7 @@ export const OptionsApp: React.FC = () => {
                         onClick={() =>
                           updateProfile(selectedProfile.id, (p) => ({ ...p, color: hex }))
                         }
-                        aria-label={`Color ${hex}`}
+                        aria-label={t('optionsColorAria', [hex])}
                       />
                     ))}
                   </div>
@@ -390,7 +397,7 @@ export const OptionsApp: React.FC = () => {
 
               <section className="section-block">
                 <HeaderRowEditor
-                  title="Request headers"
+                  title={t('commonRequestHeaders')}
                   headers={selectedProfile.requestHeaders}
                   namePlaceholder="X-Environment"
                   valuePlaceholder="staging"
@@ -402,7 +409,7 @@ export const OptionsApp: React.FC = () => {
 
               <section className="section-block">
                 <HeaderRowEditor
-                  title="Response headers"
+                  title={t('commonResponseHeaders')}
                   headers={selectedProfile.responseHeaders}
                   namePlaceholder="Access-Control-Allow-Origin"
                   valuePlaceholder="*"
@@ -432,9 +439,9 @@ export const OptionsApp: React.FC = () => {
 
               <section className="section-block">
                 <div className="section-head">
-                  <span className="section-title">Domain &amp; URL scope</span>
+                  <span className="section-title">{t('optionsDomainScopeTitle')}</span>
                   <span className="dim" style={{ fontSize: 11.5 }}>
-                    Empty applies to all sites
+                    {t('optionsDomainScopeHint')}
                   </span>
                 </div>
 
@@ -442,7 +449,7 @@ export const OptionsApp: React.FC = () => {
 
                 <div className="grid-2">
                   <div className="field-group">
-                    <label className="field-label">Include domains</label>
+                    <label className="field-label">{t('optionsIncludeDomains')}</label>
                     <div className="field-row">
                       <input
                         type="text"
@@ -458,7 +465,7 @@ export const OptionsApp: React.FC = () => {
                         className="btn"
                         onClick={() => handleAddDomain('include')}
                       >
-                        Add
+                        {t('commonAdd')}
                       </button>
                     </div>
                     <div className="chip-list">
@@ -478,7 +485,7 @@ export const OptionsApp: React.FC = () => {
                   </div>
 
                   <div className="field-group">
-                    <label className="field-label">Exclude domains</label>
+                    <label className="field-label">{t('optionsExcludeDomains')}</label>
                     <div className="field-row">
                       <input
                         type="text"
@@ -494,7 +501,7 @@ export const OptionsApp: React.FC = () => {
                         className="btn"
                         onClick={() => handleAddDomain('exclude')}
                       >
-                        Add
+                        {t('commonAdd')}
                       </button>
                     </div>
                     <div className="chip-list">
@@ -516,7 +523,7 @@ export const OptionsApp: React.FC = () => {
 
                 <div className="grid-2" style={{ marginTop: 8 }}>
                   <div className="field-group" style={{ marginBottom: 0 }}>
-                    <label className="field-label">URL filter (optional)</label>
+                    <label className="field-label">{t('optionsUrlFilter')}</label>
                     <input
                       type="text"
                       className="mono"
@@ -536,7 +543,7 @@ export const OptionsApp: React.FC = () => {
                     />
                   </div>
                   <div className="field-group" style={{ marginBottom: 0 }}>
-                    <label className="field-label">RE2 regex filter (optional)</label>
+                    <label className="field-label">{t('optionsRegexFilter')}</label>
                     <input
                       type="text"
                       className={`mono ${!regexValidation.valid ? 'invalid' : ''}`}
@@ -564,7 +571,7 @@ export const OptionsApp: React.FC = () => {
 
                 <div style={{ marginTop: 12 }}>
                   <div className="field-label" style={{ marginBottom: 4 }}>
-                    Resource types (none selected = all)
+                    {t('optionsResourceTypes')}
                   </div>
                   <div className="chip-list">
                     {RESOURCE_TYPE_OPTIONS.map((opt) => {
@@ -577,7 +584,7 @@ export const OptionsApp: React.FC = () => {
                           className={`chip ${active ? 'active' : ''}`}
                           onClick={() => handleToggleResourceType(opt.value)}
                         >
-                          {opt.label}
+                          {t(opt.labelKey)}
                         </button>
                       );
                     })}
@@ -591,10 +598,10 @@ export const OptionsApp: React.FC = () => {
             <>
               <section className="section-block">
                 <div className="section-head">
-                  <span className="section-title">Import from ModHeader or JSON</span>
+                  <span className="section-title">{t('optionsImportTitle')}</span>
                 </div>
                 <p className="muted" style={{ margin: '0 0 10px', fontSize: 12 }}>
-                  Paste or select a legacy ModHeader export or a HeaderGuard JSON file.
+                  {t('optionsImportHint')}
                 </p>
 
                 {importNotice && <div className="notice notice-ok">{importNotice}</div>}
@@ -614,10 +621,12 @@ export const OptionsApp: React.FC = () => {
                 {importPreview && (
                   <div className="notice notice-ok">
                     <div>
-                      Detected <strong>{importPreview.sourceFormat}</strong>:{' '}
-                      {importPreview.stats.profileCount} profile(s),{' '}
-                      {importPreview.stats.requestHeaderCount} request header(s),{' '}
-                      {importPreview.stats.responseHeaderCount} response header(s).
+                      {t('optionsImportDetected', [
+                        importPreview.sourceFormat,
+                        String(importPreview.stats.profileCount),
+                        String(importPreview.stats.requestHeaderCount),
+                        String(importPreview.stats.responseHeaderCount),
+                      ])}
                     </div>
                     {importPreview.warnings.map((w, i) => (
                       <div key={i} style={{ color: 'var(--warn)', marginTop: 4, fontSize: 11.5 }}>
@@ -630,14 +639,14 @@ export const OptionsApp: React.FC = () => {
                         className="btn btn-primary"
                         onClick={() => handleCommitImport('merge')}
                       >
-                        Merge profiles
+                        {t('optionsMergeProfiles')}
                       </button>
                       <button
                         type="button"
                         className="btn"
                         onClick={() => handleCommitImport('replace')}
                       >
-                        Replace all
+                        {t('commonReplaceAll')}
                       </button>
                     </div>
                   </div>
@@ -648,10 +657,10 @@ export const OptionsApp: React.FC = () => {
                 <div className="grid-2">
                   <div>
                     <div className="section-title" style={{ marginBottom: 4 }}>
-                      Encrypted team bundle
+                      {t('optionsEncryptedTeamBundle')}
                     </div>
                     <p className="muted" style={{ margin: '0 0 10px', fontSize: 12 }}>
-                      Passphrase-encrypted AES-GCM bundle for sharing tokens safely across a team.
+                      {t('optionsEncryptedTeamDesc')}
                     </p>
                     <div className="field-row">
                       <button
@@ -659,25 +668,26 @@ export const OptionsApp: React.FC = () => {
                         className="btn btn-primary"
                         onClick={() => setVaultModalMode('export')}
                       >
-                        Export encrypted
+                        {t('optionsExportEncrypted')}
                       </button>
                       <button
                         type="button"
                         className="btn"
                         onClick={() => setVaultModalMode('import')}
                       >
-                        Decrypt file
+                        {t('optionsDecryptFile')}
                       </button>
                     </div>
                   </div>
 
                   <div>
                     <div className="section-title" style={{ marginBottom: 4 }}>
-                      Redacted JSON
+                      {t('optionsRedactedJson')}
                     </div>
                     <p className="muted" style={{ margin: '0 0 10px', fontSize: 12 }}>
-                      Replaces Authorization, Cookie, API keys, and tokens with{' '}
-                      <span className="mono">&lt;REDACTED&gt;</span>.
+                      {t('optionsRedactedDescPrefix')}
+                      <span className="mono">&lt;REDACTED&gt;</span>
+                      {t('optionsRedactedDescSuffix')}
                     </p>
                     <div className="field-row">
                       <button
@@ -687,16 +697,16 @@ export const OptionsApp: React.FC = () => {
                           downloadJson('headerguard-redacted.json', redactedBundle)
                         }
                       >
-                        Download JSON
+                        {t('optionsDownloadJson')}
                       </button>
                       <button
                         type="button"
                         className="btn"
                         onClick={() =>
-                          copyText(JSON.stringify(redactedBundle, null, 2), 'redacted JSON')
+                          copyText(JSON.stringify(redactedBundle, null, 2), t('optionsLabelRedactedJson'))
                         }
                       >
-                        Copy JSON
+                        {t('commonCopyJson')}
                       </button>
                     </div>
                   </div>
@@ -709,7 +719,7 @@ export const OptionsApp: React.FC = () => {
             <>
               <section className="section-block">
                 <div className="section-head">
-                  <span className="section-title">Test URL &amp; cURL export</span>
+                  <span className="section-title">{t('optionsTestUrlTitle')}</span>
                 </div>
                 <div className="field-row" style={{ marginBottom: 10 }}>
                   <select value={curlMethod} onChange={(e) => setCurlMethod(e.target.value)}>
@@ -734,10 +744,11 @@ export const OptionsApp: React.FC = () => {
                 ) : (
                   <>
                     <div className="muted" style={{ fontSize: 12, marginBottom: 8 }}>
-                      Matching profiles:{' '}
-                      {curlOutput.curl?.resolved.matchedProfileNames.length
-                        ? curlOutput.curl.resolved.matchedProfileNames.join(', ')
-                        : 'None'}
+                      {t('optionsMatchingProfiles', [
+                        curlOutput.curl?.resolved.matchedProfileNames.length
+                          ? curlOutput.curl.resolved.matchedProfileNames.join(', ')
+                          : t('optionsNone'),
+                      ])}
                     </div>
                     <div className="section-head">
                       <span className="field-label">cURL</span>
@@ -746,7 +757,7 @@ export const OptionsApp: React.FC = () => {
                         className="btn-link"
                         onClick={() => copyText(curlOutput.curl?.command ?? '', 'cURL')}
                       >
-                        Copy
+                        {t('commonCopy')}
                       </button>
                     </div>
                     <pre className="code-block" style={{ marginBottom: 12 }}>
@@ -759,7 +770,7 @@ export const OptionsApp: React.FC = () => {
                         className="btn-link"
                         onClick={() => copyText(curlOutput.fetchSnippet ?? '', 'fetch()')}
                       >
-                        Copy
+                        {t('commonCopy')}
                       </button>
                     </div>
                     <pre className="code-block">{curlOutput.fetchSnippet}</pre>
@@ -770,14 +781,16 @@ export const OptionsApp: React.FC = () => {
               <section className="section-block">
                 <div className="section-head">
                   <span className="section-title">
-                    Compiled declarativeNetRequest rules ({compiled.stats.totalRules})
+                    {t('optionsCompiledRulesTitle', [String(compiled.stats.totalRules)])}
                   </span>
                   <button
                     type="button"
                     className="btn-link"
-                    onClick={() => copyText(JSON.stringify(compiled.rules, null, 2), 'rules JSON')}
+                    onClick={() =>
+                      copyText(JSON.stringify(compiled.rules, null, 2), t('optionsLabelRulesJson'))
+                    }
                   >
-                    Copy JSON
+                    {t('commonCopyJson')}
                   </button>
                 </div>
 

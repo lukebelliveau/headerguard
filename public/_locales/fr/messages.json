@@ -1,0 +1,734 @@
+{
+  "extName": {
+    "message": "HeaderGuard"
+  },
+  "extShortName": {
+    "message": "HeaderGuard"
+  },
+  "extDescription": {
+    "message": "Extension sans pub ni télémétrie pour gérer en-têtes HTTP, paramètres d'URL et profils d'auth sur Chrome et Edge."
+  },
+  "extActionTitle": {
+    "message": "HeaderGuard — Gestionnaire d'en-têtes HTTP et profils d'auth"
+  },
+  "popupTitle": {
+    "message": "HeaderGuard"
+  },
+  "optionsTitle": {
+    "message": "HeaderGuard — Paramètres"
+  },
+  "commonPaused": {
+    "message": "En pause"
+  },
+  "commonAllSites": {
+    "message": "Tous les sites"
+  },
+  "commonClose": {
+    "message": "Fermer"
+  },
+  "commonAdd": {
+    "message": "Ajouter"
+  },
+  "commonCopy": {
+    "message": "Copier"
+  },
+  "commonCopied": {
+    "message": "$1 copié"
+  },
+  "commonClipboardUnavailable": {
+    "message": "Presse-papiers indisponible"
+  },
+  "commonCopyJson": {
+    "message": "Copier JSON"
+  },
+  "commonHide": {
+    "message": "Masquer"
+  },
+  "commonShow": {
+    "message": "Afficher"
+  },
+  "commonRemovedPlaceholder": {
+    "message": "(supprimé)"
+  },
+  "commonNoteOptional": {
+    "message": "Note (facultatif)"
+  },
+  "commonMerge": {
+    "message": "Fusionner"
+  },
+  "commonReplaceAll": {
+    "message": "Tout remplacer"
+  },
+  "commonRequestHeaders": {
+    "message": "En-têtes de requête"
+  },
+  "commonResponseHeaders": {
+    "message": "En-têtes de réponse"
+  },
+  "commonValuePlaceholder": {
+    "message": "Valeur"
+  },
+  "popupMasterSwitchAria": {
+    "message": "Interrupteur général"
+  },
+  "popupPauseAll": {
+    "message": "Tout suspendre"
+  },
+  "popupResume": {
+    "message": "Reprendre"
+  },
+  "popupSettings": {
+    "message": "Paramètres"
+  },
+  "popupActiveProfileAria": {
+    "message": "Profil actif"
+  },
+  "popupProfileOffOption": {
+    "message": "$1 (désactivé)"
+  },
+  "popupDisableProfileTitle": {
+    "message": "Désactiver ce profil"
+  },
+  "popupEnableProfileTitle": {
+    "message": "Activer ce profil"
+  },
+  "popupToggleProfileAria": {
+    "message": "Basculer $1"
+  },
+  "popupNewProfileTitle": {
+    "message": "Nouveau profil"
+  },
+  "popupProfileOff": {
+    "message": "Profil désactivé"
+  },
+  "popupMatchesHost": {
+    "message": "Correspond à $1"
+  },
+  "popupAllSitesHost": {
+    "message": "Tous les sites ($1)"
+  },
+  "popupScopedSkips": {
+    "message": "Limité à $1 — ignore $2"
+  },
+  "popupOtherUrls": {
+    "message": "autres URL"
+  },
+  "popupOnlyThisSite": {
+    "message": "Ce site uniquement"
+  },
+  "popupMatchSite": {
+    "message": "Ajouter ce site"
+  },
+  "popupTabRequest": {
+    "message": "Requête"
+  },
+  "popupTabResponse": {
+    "message": "Réponse"
+  },
+  "popupTabAuth": {
+    "message": "Auth"
+  },
+  "popupTabQuery": {
+    "message": "Query"
+  },
+  "popupHeaderNamePlaceholder": {
+    "message": "Nom d'en-tête"
+  },
+  "popupCopyCurl": {
+    "message": "Copier cURL"
+  },
+  "popupCopiedCurlCount": {
+    "message": "cURL copié ($1)"
+  },
+  "popupCopiedCurlNoHeaders": {
+    "message": "cURL copié (aucun en-tête)"
+  },
+  "popupInvalidRuleOne": {
+    "message": "1 règle invalide"
+  },
+  "popupInvalidRulesMany": {
+    "message": "$1 règles invalides"
+  },
+  "popupNoActiveOverrides": {
+    "message": "Aucune substitution active"
+  },
+  "popupOverrideOne": {
+    "message": "1 substitution active"
+  },
+  "popupOverridesMany": {
+    "message": "$1 substitutions actives"
+  },
+  "resourcePage": {
+    "message": "Page"
+  },
+  "resourceFetch": {
+    "message": "Fetch / XHR"
+  },
+  "resourceIframe": {
+    "message": "iframe"
+  },
+  "resourceScript": {
+    "message": "Script"
+  },
+  "resourceStylesheet": {
+    "message": "CSS"
+  },
+  "resourceImage": {
+    "message": "Image"
+  },
+  "resourceFont": {
+    "message": "Police"
+  },
+  "resourceWebSocket": {
+    "message": "WebSocket"
+  },
+  "resourceMedia": {
+    "message": "Médias"
+  },
+  "resourceOther": {
+    "message": "Autre"
+  },
+  "optionsInvalidUrl": {
+    "message": "URL invalide"
+  },
+  "optionsInvalidDomain": {
+    "message": "Domaine invalide"
+  },
+  "optionsImportedSummary": {
+    "message": "$1 profil(s) importé(s) depuis $2."
+  },
+  "optionsPauseAllTitle": {
+    "message": "Suspendre toutes les règles"
+  },
+  "optionsResumeRulesTitle": {
+    "message": "Reprendre les règles"
+  },
+  "optionsToggleAria": {
+    "message": "Basculer HeaderGuard"
+  },
+  "optionsProfiles": {
+    "message": "Profils"
+  },
+  "optionsNewProfile": {
+    "message": "Nouveau"
+  },
+  "optionsEnableProfileAria": {
+    "message": "Activer $1"
+  },
+  "optionsRulesActive": {
+    "message": "$1 / $2 règles actives"
+  },
+  "optionsNoProfileSelected": {
+    "message": "Aucun profil sélectionné"
+  },
+  "optionsDuplicate": {
+    "message": "Dupliquer"
+  },
+  "optionsDelete": {
+    "message": "Supprimer"
+  },
+  "optionsTabRules": {
+    "message": "Règles et portée"
+  },
+  "optionsTabTransfer": {
+    "message": "Importer / Exporter"
+  },
+  "optionsTabDebug": {
+    "message": "Débogage"
+  },
+  "optionsName": {
+    "message": "Nom"
+  },
+  "optionsPriority": {
+    "message": "Priorité (la plus élevée gagne en cas de conflit)"
+  },
+  "optionsDescriptionPlaceholder": {
+    "message": "Description (facultative)"
+  },
+  "optionsColorAria": {
+    "message": "Couleur $1"
+  },
+  "optionsDomainScopeTitle": {
+    "message": "Portée domaine et URL"
+  },
+  "optionsDomainScopeHint": {
+    "message": "Vide s'applique à tous les sites"
+  },
+  "optionsIncludeDomains": {
+    "message": "Domaines inclus"
+  },
+  "optionsExcludeDomains": {
+    "message": "Domaines exclus"
+  },
+  "optionsUrlFilter": {
+    "message": "Filtre URL (facultatif)"
+  },
+  "optionsRegexFilter": {
+    "message": "Filtre regex RE2 (facultatif)"
+  },
+  "optionsResourceTypes": {
+    "message": "Types de ressources (aucun = tous)"
+  },
+  "optionsImportTitle": {
+    "message": "Importer depuis ModHeader ou JSON"
+  },
+  "optionsImportHint": {
+    "message": "Collez ou sélectionnez un ancien export ModHeader ou un fichier JSON HeaderGuard."
+  },
+  "optionsImportDetected": {
+    "message": "$1 détecté : $2 profil(s), $3 en-tête(s) de requête, $4 en-tête(s) de réponse."
+  },
+  "optionsMergeProfiles": {
+    "message": "Fusionner les profils"
+  },
+  "optionsEncryptedTeamBundle": {
+    "message": "Bundle d'équipe chiffré"
+  },
+  "optionsEncryptedTeamDesc": {
+    "message": "Bundle AES-GCM chiffré par phrase secrète pour partager des jetons en toute sécurité au sein d'une équipe."
+  },
+  "optionsExportEncrypted": {
+    "message": "Exporter chiffré"
+  },
+  "optionsDecryptFile": {
+    "message": "Déchiffrer le fichier"
+  },
+  "optionsRedactedJson": {
+    "message": "JSON masqué"
+  },
+  "optionsRedactedDescPrefix": {
+    "message": "Remplace Authorization, Cookie, clés API et jetons par "
+  },
+  "optionsRedactedDescSuffix": {
+    "message": "."
+  },
+  "optionsDownloadJson": {
+    "message": "Télécharger JSON"
+  },
+  "optionsTestUrlTitle": {
+    "message": "URL de test et export cURL"
+  },
+  "optionsMatchingProfiles": {
+    "message": "Profils correspondants : $1"
+  },
+  "optionsNone": {
+    "message": "Aucun"
+  },
+  "optionsCompiledRulesTitle": {
+    "message": "Règles declarativeNetRequest compilées ($1)"
+  },
+  "optionsLabelRulesJson": {
+    "message": "règles JSON"
+  },
+  "optionsLabelRedactedJson": {
+    "message": "JSON masqué"
+  },
+  "authTitle": {
+    "message": "Authentification"
+  },
+  "authAddBearer": {
+    "message": "Bearer"
+  },
+  "authAddBasic": {
+    "message": "Basic"
+  },
+  "authAddApiKey": {
+    "message": "Clé API"
+  },
+  "authEmpty": {
+    "message": "Aucun en-tête d'authentification configuré."
+  },
+  "authKindBearer": {
+    "message": "Jeton Bearer"
+  },
+  "authKindBasic": {
+    "message": "Auth Basic"
+  },
+  "authKindApiKey": {
+    "message": "Clé API"
+  },
+  "authRemoveAria": {
+    "message": "Supprimer le préréglage d'auth"
+  },
+  "authTokenPlaceholder": {
+    "message": "Jeton"
+  },
+  "authUsernamePlaceholder": {
+    "message": "Nom d'utilisateur"
+  },
+  "authPasswordPlaceholder": {
+    "message": "Mot de passe"
+  },
+  "authKeyValuePlaceholder": {
+    "message": "Valeur de la clé"
+  },
+  "conflictHeaderTitle": {
+    "message": "Conflit d'en-tête"
+  },
+  "conflictOverlapping": {
+    "message": "Profils qui se chevauchent"
+  },
+  "conflictMoreInSettings": {
+    "message": "+$1 de plus dans les paramètres"
+  },
+  "headerAddHeader": {
+    "message": "Ajouter un en-tête"
+  },
+  "headerEmpty": {
+    "message": "Aucun en-tête configuré."
+  },
+  "headerEnableAria": {
+    "message": "Activer $1"
+  },
+  "headerFallbackName": {
+    "message": "en-tête"
+  },
+  "headerOperationAria": {
+    "message": "Opération d'en-tête"
+  },
+  "headerDeleteAria": {
+    "message": "Supprimer la règle d'en-tête"
+  },
+  "queryTitle": {
+    "message": "Paramètres de requête"
+  },
+  "queryEmpty": {
+    "message": "Aucune substitution de paramètre de requête."
+  },
+  "queryEnableAria": {
+    "message": "Activer le paramètre $1"
+  },
+  "queryFallbackParam": {
+    "message": "paramètre"
+  },
+  "queryOperationAria": {
+    "message": "Opération de paramètre"
+  },
+  "queryKeyPlaceholder": {
+    "message": "clé"
+  },
+  "queryValuePlaceholder": {
+    "message": "valeur"
+  },
+  "queryDeleteAria": {
+    "message": "Supprimer le paramètre"
+  },
+  "queryAddParam": {
+    "message": "Ajouter un paramètre"
+  },
+  "vaultPassphraseMin": {
+    "message": "La phrase secrète doit comporter au moins 8 caractères."
+  },
+  "vaultPassphraseMismatch": {
+    "message": "Les phrases secrètes ne correspondent pas."
+  },
+  "vaultSavedExport": {
+    "message": "Export chiffré enregistré ($1 profils)."
+  },
+  "vaultSelectFile": {
+    "message": "Sélectionnez ou collez un fichier .enc.json chiffré."
+  },
+  "vaultEnterPassphrase": {
+    "message": "Saisissez la phrase secrète."
+  },
+  "vaultImported": {
+    "message": "$1 profil(s) importé(s)."
+  },
+  "vaultImportedWithNote": {
+    "message": "$1 profil(s) importé(s) — « $2 »."
+  },
+  "vaultEncryptedExport": {
+    "message": "Export chiffré"
+  },
+  "vaultDecryptImport": {
+    "message": "Déchiffrer et importer"
+  },
+  "vaultPassphraseLabel": {
+    "message": "Phrase secrète (8 caractères min.)"
+  },
+  "vaultConfirmPassphrase": {
+    "message": "Confirmer la phrase secrète"
+  },
+  "vaultNotePlaceholder": {
+    "message": "Profils de staging"
+  },
+  "vaultEncrypting": {
+    "message": "Chiffrement…"
+  },
+  "vaultDownloadEncJson": {
+    "message": "Télécharger .enc.json"
+  },
+  "vaultFileOrJson": {
+    "message": "Fichier ou JSON"
+  },
+  "vaultPassphrase": {
+    "message": "Phrase secrète"
+  },
+  "vaultDecrypting": {
+    "message": "Déchiffrement…"
+  },
+  "vaultImport": {
+    "message": "Importer"
+  },
+  "validationHeaderNameEmpty": {
+    "message": "Le nom d'en-tête ne peut pas être vide."
+  },
+  "validationHeaderNameCrlf": {
+    "message": "Le nom d'en-tête contient des caractères CR/LF interdits."
+  },
+  "validationHeaderNameWhitespace": {
+    "message": "Le nom d'en-tête ne peut pas contenir d'espace."
+  },
+  "validationHeaderNameChars": {
+    "message": "Le nom d'en-tête « $1 » contient des caractères hors de la syntaxe token RFC 7230."
+  },
+  "validationHeaderValueCrlf": {
+    "message": "La valeur d'en-tête contient des caractères CR/LF interdits (injection CRLF bloquée)."
+  },
+  "validationHeaderValueControl": {
+    "message": "La valeur d'en-tête contient des caractères de contrôle ASCII ou des octets NUL interdits."
+  },
+  "validationQueryKeyEmpty": {
+    "message": "La clé du paramètre de requête ne peut pas être vide."
+  },
+  "validationQueryKeyControl": {
+    "message": "La clé du paramètre de requête contient des caractères de contrôle interdits."
+  },
+  "validationQueryValueControl": {
+    "message": "La valeur du paramètre de requête contient des caractères de contrôle interdits."
+  },
+  "validationDomainEmpty": {
+    "message": "Le domaine ne peut pas être vide."
+  },
+  "validationDomainInvalid": {
+    "message": "Domaine invalide « $1 ». Utilisez un nom d'hôte simple comme « api.example.com » ou « localhost »."
+  },
+  "validationRegexEmpty": {
+    "message": "Le filtre regex ne peut pas être vide."
+  },
+  "validationRegexControl": {
+    "message": "Le filtre regex ne peut pas contenir d'octets CR, LF ou NUL."
+  },
+  "validationRegexInvalidFallback": {
+    "message": "Expression régulière invalide"
+  },
+  "validationRegexSyntax": {
+    "message": "Syntaxe regex invalide : $1"
+  },
+  "validationRegexBackreference": {
+    "message": "La référence arrière « $1 » n'est pas prise en charge par RE2 regexFilter de Chrome/Edge."
+  },
+  "validationRegexLookaround": {
+    "message": "Les assertions lookahead/lookbehind ne sont pas prises en charge par RE2 regexFilter de Chrome/Edge."
+  },
+  "conflictTargetRequestHeader": {
+    "message": "en-tête de requête"
+  },
+  "conflictTargetResponseHeader": {
+    "message": "en-tête de réponse"
+  },
+  "conflictTargetQueryParam": {
+    "message": "paramètre de requête"
+  },
+  "conflictAllUrls": {
+    "message": "Toutes les URL"
+  },
+  "conflictUrlFilterOverlap": {
+    "message": "(chevauchement des filtres URL/regex)"
+  },
+  "conflictMessageBothAppend": {
+    "message": "\"$1\" et \"$2\" ajoutent tous deux $3 « $4 » sur $5. Les valeurs seront combinées par ordre de priorité."
+  },
+  "conflictMessageOverride": {
+    "message": "\"$1\" ($2) remplace \"$3\" ($4) pour $5 « $6 » sur $7."
+  },
+  "conflictSuggestionAppend": {
+    "message": "Vérifiez que les valeurs d'en-tête combinées sont voulues ou réduisez la portée des domaines."
+  },
+  "conflictSuggestionOverride": {
+    "message": "Réduisez la portée URL/domaine, désactivez un profil ou ajustez la priorité pour que le $1 prévu l'emporte."
+  },
+  "authErrorBearerMissingToken": {
+    "message": "Le préréglage Jeton Bearer n'a pas de valeur de jeton."
+  },
+  "authErrorBasicMissing": {
+    "message": "Le préréglage Auth Basic nécessite un nom d'utilisateur ou un mot de passe."
+  },
+  "authErrorBasicCrlf": {
+    "message": "Les identifiants Auth Basic ne peuvent pas contenir de caractères CR/LF."
+  },
+  "authErrorApiKeyMissingHeader": {
+    "message": "Le préréglage Clé API nécessite un nom d'en-tête."
+  },
+  "authErrorApiKeyMissingValue": {
+    "message": "Le préréglage Clé API nécessite une valeur de clé API."
+  },
+  "authCommentBearer": {
+    "message": "Préréglage d'auth : Jeton Bearer"
+  },
+  "authCommentBasic": {
+    "message": "Préréglage d'auth : Basic ($1)"
+  },
+  "authCommentApiKey": {
+    "message": "Préréglage d'auth : $1"
+  },
+  "importWarnInvalidDomain": {
+    "message": "Profil « $1 » : filtre de domaine invalide « $2 » ignoré."
+  },
+  "importWarnUnsupportedResourceType": {
+    "message": "Profil « $1 » : filtre resourceType non pris en charge « $2 » ignoré."
+  },
+  "importWarnNegativeRegex": {
+    "message": "Profil « $1 » : MV3 declarativeNetRequest ne prend pas en charge les exclusions regex négatives (« $2 ») ; restreignez avec « Domaines exclus »."
+  },
+  "importWarnIncompatibleRegex": {
+    "message": "Profil « $1 » : filtre regex incompatible « $2 » ($3) ignoré."
+  },
+  "importWarnUnsupportedFilterType": {
+    "message": "Profil « $1 » : le type de filtre ModHeader « $2 » n'est pas pris en charge dans MV3 declarativeNetRequest et a été ignoré."
+  },
+  "importWarnCombinedRegex": {
+    "message": "Profil « $1 » : $2 filtres regex d'URL ModHeader combinés en un seul regexFilter d'alternance RE2."
+  },
+  "importErrorModHeaderInvalidJson": {
+    "message": "Échec de l'import ModHeader : l'entrée n'est pas un JSON valide."
+  },
+  "importErrorNoModHeaderProfiles": {
+    "message": "Aucun profil ModHeader trouvé. Un tableau d'objets profil ModHeader avec headers/respHeaders/filters est attendu."
+  },
+  "importDefaultModHeaderProfileName": {
+    "message": "Profil ModHeader importé $1"
+  },
+  "importModHeaderDescription": {
+    "message": "Importé depuis JSON ModHeader"
+  },
+  "importDefaultProfileName": {
+    "message": "Profil importé $1"
+  },
+  "importErrorInvalidJson": {
+    "message": "Échec de l'import : l'entrée n'est pas un JSON valide."
+  },
+  "importErrorEncryptedVault": {
+    "message": "Ce fichier est un coffre HeaderGuard chiffré (.headerguard.enc.json). Utilisez l'onglet Déchiffrer du coffre chiffré avec sa phrase secrète."
+  },
+  "importWarnRedactedBundle": {
+    "message": "Importé depuis un bundle masqué : les valeurs sensibles d'en-tête et d'auth contiennent des espaces réservés « <REDACTED> » à remplacer avant utilisation."
+  },
+  "importErrorUnrecognizedFormat": {
+    "message": "Format JSON non reconnu. Formats pris en charge : ancien export JSON ModHeader ou export JSON HeaderGuard."
+  },
+  "ruleInvalidHeaderNameFallback": {
+    "message": "Nom d'en-tête invalide « $1 »."
+  },
+  "ruleHeaderValueError": {
+    "message": "En-tête « $1 » : $2"
+  },
+  "ruleIncludeDomainError": {
+    "message": "Erreur de domaine inclus : $1"
+  },
+  "ruleExcludeDomainError": {
+    "message": "Erreur de domaine exclu : $1"
+  },
+  "ruleMutuallyExclusiveFilters": {
+    "message": "Le profil spécifie à la fois urlFilter et regexFilter, qui s'excluent mutuellement dans Manifest V3 declarativeNetRequest."
+  },
+  "ruleUrlFilterControlChars": {
+    "message": "urlFilter contient des caractères CR, LF ou NUL interdits."
+  },
+  "ruleInvalidRegexFallback": {
+    "message": "regexFilter RE2 invalide."
+  },
+  "ruleUnsupportedResourceType": {
+    "message": "resourceType declarativeNetRequest non pris en charge « $1 »."
+  },
+  "ruleInvalidQueryKeyFallback": {
+    "message": "Clé de paramètre de requête invalide « $1 »."
+  },
+  "ruleQueryValueError": {
+    "message": "Paramètre de requête « $1 » : $2"
+  },
+  "ruleKindHeaders": {
+    "message": "d'en-tête"
+  },
+  "ruleKindQuery": {
+    "message": "de requête"
+  },
+  "ruleRegexQuotaExceeded": {
+    "message": "Quota de règles regex ($1) dépassé ; règle $2 pour « $3 » abandonnée."
+  },
+  "ruleDynamicQuotaExceeded": {
+    "message": "Quota de règles dynamiques ($1) dépassé ; règle $2 pour « $3 » abandonnée."
+  },
+  "vaultErrorMalformedBase64": {
+    "message": "Encodage base64 malformé dans l'enveloppe du coffre."
+  },
+  "vaultErrorWebCryptoUnavailable": {
+    "message": "L'API Web Crypto (crypto.subtle) n'est pas disponible dans cet environnement."
+  },
+  "vaultErrorPassphraseRequiredEncrypt": {
+    "message": "Une phrase secrète est requise pour chiffrer un coffre HeaderGuard."
+  },
+  "vaultErrorPassphraseRequiredDecrypt": {
+    "message": "Une phrase secrète est requise pour déchiffrer le coffre."
+  },
+  "vaultErrorInvalidJson": {
+    "message": "Le fichier du coffre n'est pas un JSON valide."
+  },
+  "vaultErrorInvalidFormat": {
+    "message": "Format de coffre chiffré HeaderGuard invalide ou non pris en charge."
+  },
+  "vaultErrorInvalidParams": {
+    "message": "Les paramètres cryptographiques du coffre sont invalides ou tronqués."
+  },
+  "vaultErrorDecryptionFailed": {
+    "message": "Échec du déchiffrement : phrase secrète invalide ou fichier de coffre corrompu/altéré."
+  },
+  "vaultErrorPayloadInvalidJson": {
+    "message": "La charge utile déchiffrée du coffre n'est pas un JSON valide."
+  },
+  "vaultErrorPayloadMissingProfiles": {
+    "message": "La charge utile déchiffrée du coffre ne contient pas de tableau profiles."
+  },
+  "defaultProfileName": {
+    "message": "Par défaut"
+  },
+  "defaultNewProfileName": {
+    "message": "Nouveau profil"
+  },
+  "profileDefaultName": {
+    "message": "Profil $1"
+  },
+  "profileCopyName": {
+    "message": "$1 (copie)"
+  },
+  "badgePausedText": {
+    "message": "OFF"
+  },
+  "badgeTitlePaused": {
+    "message": "HeaderGuard — En pause (toutes les règles suspendues)"
+  },
+  "badgeTitleActive": {
+    "message": "HeaderGuard — $1 ($2)"
+  },
+  "badgeTitleProfilesOne": {
+    "message": "1 profil actif"
+  },
+  "badgeTitleProfilesMany": {
+    "message": "$1 profils actifs"
+  },
+  "badgeTitleRulesOne": {
+    "message": "1 règle DNR"
+  },
+  "badgeTitleRulesMany": {
+    "message": "$1 règles DNR"
+  },
+  "badgeTitleNoActiveRules": {
+    "message": "HeaderGuard — Aucune règle active"
+  },
+  "badgeConflictOne": {
+    "message": "1 conflit détecté"
+  },
+  "badgeConflictMany": {
+    "message": "$1 conflits détectés"
+  }
+}

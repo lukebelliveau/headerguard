@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { detectProfileConflicts } from '../../core/conflictDetector';
 import { createDefaultState, createEmptyProfile, createId } from '../../core/defaults';
 import { compileProfilesToDnrRules } from '../../core/ruleCompiler';
+import { t } from '../../core/i18n';
 import {
   loadHeaderGuardState,
   saveHeaderGuardState,
@@ -89,7 +90,7 @@ export function useHeaderGuardState() {
       commit((prev) => {
         const maxPriority = prev.profiles.reduce((max, p) => Math.max(max, p.priority), 0);
         const created = createEmptyProfile(
-          name || `Profile ${prev.profiles.length + 1}`,
+          name || t('profileDefaultName', [String(prev.profiles.length + 1)]),
           maxPriority + 10,
           prev.profiles.length
         );
@@ -112,7 +113,7 @@ export function useHeaderGuardState() {
         const copy: Profile = {
           ...structuredClone(source),
           id: createId('prof'),
-          name: `${source.name} (Copy)`,
+          name: t('profileCopyName', [source.name]),
           enabled: false,
           priority: Math.max(1, source.priority - 1),
           createdAt: now,

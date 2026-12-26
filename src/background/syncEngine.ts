@@ -1,4 +1,5 @@
 import { detectProfileConflicts } from '../core/conflictDetector';
+import { t } from '../core/i18n';
 import { compileProfilesToDnrRules, sortProfilesByPriority } from '../core/ruleCompiler';
 import type { CompileResult, HeaderGuardState, ProfileConflict } from '../types/models';
 import type { ExtensionRuntimeAdapter } from './runtimeAdapter';
@@ -78,12 +79,12 @@ export class HeaderGuardSyncController {
         });
       }
 
-      const badgeText = 'OFF';
+      const badgeText = t('badgePausedText');
       const badgeColor = INACTIVE_BADGE_COLOR;
       await Promise.all([
         this.adapter.setBadgeText(badgeText),
         this.adapter.setBadgeBackgroundColor(badgeColor),
-        this.adapter.setBadgeTitle('HeaderGuard — Paused (all rules suspended)'),
+        this.adapter.setBadgeTitle(t('badgeTitlePaused')),
       ]);
 
       const report: SyncReport = {
@@ -125,11 +126,22 @@ export class HeaderGuardSyncController {
 
     const titleParts = [
       activeRuleCount > 0
-        ? `HeaderGuard — ${activeProfiles.length} active profile${activeProfiles.length === 1 ? '' : 's'} (${activeRuleCount} DNR rule${activeRuleCount === 1 ? '' : 's'})`
-        : 'HeaderGuard — No active rules',
+        ? t('badgeTitleActive', [
+            activeProfiles.length === 1
+              ? t('badgeTitleProfilesOne')
+              : t('badgeTitleProfilesMany', [String(activeProfiles.length)]),
+            activeRuleCount === 1
+              ? t('badgeTitleRulesOne')
+              : t('badgeTitleRulesMany', [String(activeRuleCount)]),
+          ])
+        : t('badgeTitleNoActiveRules'),
     ];
     if (conflicts.length > 0) {
-      titleParts.push(`${conflicts.length} conflict${conflicts.length === 1 ? '' : 's'} detected`);
+      titleParts.push(
+        conflicts.length === 1
+          ? t('badgeConflictOne')
+          : t('badgeConflictMany', [String(conflicts.length)])
+      );
     }
 
     await Promise.all([

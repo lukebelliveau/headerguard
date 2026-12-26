@@ -1,0 +1,734 @@
+{
+  "extName": {
+    "message": "HeaderGuard"
+  },
+  "extShortName": {
+    "message": "HeaderGuard"
+  },
+  "extDescription": {
+    "message": "광고와 텔레메트리 없이 HTTP 헤더, 쿼리 매개변수, 인증 프로필을 전환하는 Chrome 및 Edge용 확장 프로그램."
+  },
+  "extActionTitle": {
+    "message": "HeaderGuard — HTTP 헤더 및 인증 프로필 전환기"
+  },
+  "popupTitle": {
+    "message": "HeaderGuard"
+  },
+  "optionsTitle": {
+    "message": "HeaderGuard — 설정"
+  },
+  "commonPaused": {
+    "message": "일시중지됨"
+  },
+  "commonAllSites": {
+    "message": "모든 사이트"
+  },
+  "commonClose": {
+    "message": "닫기"
+  },
+  "commonAdd": {
+    "message": "추가"
+  },
+  "commonCopy": {
+    "message": "복사"
+  },
+  "commonCopied": {
+    "message": "$1 복사됨"
+  },
+  "commonClipboardUnavailable": {
+    "message": "클립보드를 사용할 수 없음"
+  },
+  "commonCopyJson": {
+    "message": "JSON 복사"
+  },
+  "commonHide": {
+    "message": "숨기기"
+  },
+  "commonShow": {
+    "message": "표시"
+  },
+  "commonRemovedPlaceholder": {
+    "message": "(제거됨)"
+  },
+  "commonNoteOptional": {
+    "message": "메모(선택)"
+  },
+  "commonMerge": {
+    "message": "병합"
+  },
+  "commonReplaceAll": {
+    "message": "모두 바꾸기"
+  },
+  "commonRequestHeaders": {
+    "message": "요청 헤더"
+  },
+  "commonResponseHeaders": {
+    "message": "응답 헤더"
+  },
+  "commonValuePlaceholder": {
+    "message": "값"
+  },
+  "popupMasterSwitchAria": {
+    "message": "전체 마스터 스위치"
+  },
+  "popupPauseAll": {
+    "message": "모두 일시중지"
+  },
+  "popupResume": {
+    "message": "재개"
+  },
+  "popupSettings": {
+    "message": "설정"
+  },
+  "popupActiveProfileAria": {
+    "message": "활성 프로필"
+  },
+  "popupProfileOffOption": {
+    "message": "$1 (꺼짐)"
+  },
+  "popupDisableProfileTitle": {
+    "message": "이 프로필 비활성화"
+  },
+  "popupEnableProfileTitle": {
+    "message": "이 프로필 활성화"
+  },
+  "popupToggleProfileAria": {
+    "message": "$1 전환"
+  },
+  "popupNewProfileTitle": {
+    "message": "새 프로필"
+  },
+  "popupProfileOff": {
+    "message": "프로필 꺼짐"
+  },
+  "popupMatchesHost": {
+    "message": "$1 일치"
+  },
+  "popupAllSitesHost": {
+    "message": "모든 사이트 ($1)"
+  },
+  "popupScopedSkips": {
+    "message": "범위: $1 — $2 건너뜀"
+  },
+  "popupOtherUrls": {
+    "message": "기타 URL"
+  },
+  "popupOnlyThisSite": {
+    "message": "이 사이트만"
+  },
+  "popupMatchSite": {
+    "message": "사이트 일치"
+  },
+  "popupTabRequest": {
+    "message": "요청"
+  },
+  "popupTabResponse": {
+    "message": "응답"
+  },
+  "popupTabAuth": {
+    "message": "인증"
+  },
+  "popupTabQuery": {
+    "message": "쿼리"
+  },
+  "popupHeaderNamePlaceholder": {
+    "message": "헤더 이름"
+  },
+  "popupCopyCurl": {
+    "message": "cURL 복사"
+  },
+  "popupCopiedCurlCount": {
+    "message": "cURL 복사됨 ($1)"
+  },
+  "popupCopiedCurlNoHeaders": {
+    "message": "cURL 복사됨 (헤더 없음)"
+  },
+  "popupInvalidRuleOne": {
+    "message": "잘못된 규칙 1개"
+  },
+  "popupInvalidRulesMany": {
+    "message": "잘못된 규칙 $1개"
+  },
+  "popupNoActiveOverrides": {
+    "message": "활성 재정의 없음"
+  },
+  "popupOverrideOne": {
+    "message": "재정의 1개 활성"
+  },
+  "popupOverridesMany": {
+    "message": "재정의 $1개 활성"
+  },
+  "resourcePage": {
+    "message": "페이지"
+  },
+  "resourceFetch": {
+    "message": "Fetch / XHR"
+  },
+  "resourceIframe": {
+    "message": "iframe"
+  },
+  "resourceScript": {
+    "message": "스크립트"
+  },
+  "resourceStylesheet": {
+    "message": "CSS"
+  },
+  "resourceImage": {
+    "message": "이미지"
+  },
+  "resourceFont": {
+    "message": "글꼴"
+  },
+  "resourceWebSocket": {
+    "message": "WebSocket"
+  },
+  "resourceMedia": {
+    "message": "미디어"
+  },
+  "resourceOther": {
+    "message": "기타"
+  },
+  "optionsInvalidUrl": {
+    "message": "잘못된 URL"
+  },
+  "optionsInvalidDomain": {
+    "message": "잘못된 도메인"
+  },
+  "optionsImportedSummary": {
+    "message": "$2에서 프로필 $1개를 가져왔습니다."
+  },
+  "optionsPauseAllTitle": {
+    "message": "모든 규칙 일시중지"
+  },
+  "optionsResumeRulesTitle": {
+    "message": "규칙 재개"
+  },
+  "optionsToggleAria": {
+    "message": "HeaderGuard 전환"
+  },
+  "optionsProfiles": {
+    "message": "프로필"
+  },
+  "optionsNewProfile": {
+    "message": "새로 만들기"
+  },
+  "optionsEnableProfileAria": {
+    "message": "$1 활성화"
+  },
+  "optionsRulesActive": {
+    "message": "규칙 $1 / $2개 활성"
+  },
+  "optionsNoProfileSelected": {
+    "message": "선택된 프로필 없음"
+  },
+  "optionsDuplicate": {
+    "message": "복제"
+  },
+  "optionsDelete": {
+    "message": "삭제"
+  },
+  "optionsTabRules": {
+    "message": "규칙 및 범위"
+  },
+  "optionsTabTransfer": {
+    "message": "가져오기 / 내보내기"
+  },
+  "optionsTabDebug": {
+    "message": "디버그"
+  },
+  "optionsName": {
+    "message": "이름"
+  },
+  "optionsPriority": {
+    "message": "우선순위 (충돌 시 높은 값 우선)"
+  },
+  "optionsDescriptionPlaceholder": {
+    "message": "설명(선택)"
+  },
+  "optionsColorAria": {
+    "message": "색상 $1"
+  },
+  "optionsDomainScopeTitle": {
+    "message": "도메인 및 URL 범위"
+  },
+  "optionsDomainScopeHint": {
+    "message": "비워 두면 모든 사이트에 적용"
+  },
+  "optionsIncludeDomains": {
+    "message": "포함 도메인"
+  },
+  "optionsExcludeDomains": {
+    "message": "제외 도메인"
+  },
+  "optionsUrlFilter": {
+    "message": "URL 필터(선택)"
+  },
+  "optionsRegexFilter": {
+    "message": "RE2 정규식 필터(선택)"
+  },
+  "optionsResourceTypes": {
+    "message": "리소스 유형(선택 없음 = 전체)"
+  },
+  "optionsImportTitle": {
+    "message": "ModHeader 또는 JSON에서 가져오기"
+  },
+  "optionsImportHint": {
+    "message": "이전 ModHeader 내보내기 또는 HeaderGuard JSON 파일을 붙여넣거나 선택하세요."
+  },
+  "optionsImportDetected": {
+    "message": "$1 감지됨: 프로필 $2개, 요청 헤더 $3개, 응답 헤더 $4개."
+  },
+  "optionsMergeProfiles": {
+    "message": "프로필 병합"
+  },
+  "optionsEncryptedTeamBundle": {
+    "message": "암호화된 팀 번들"
+  },
+  "optionsEncryptedTeamDesc": {
+    "message": "암호구로 암호화된 AES-GCM 번들로 팀 내 토큰을 안전하게 공유할 수 있습니다."
+  },
+  "optionsExportEncrypted": {
+    "message": "암호화하여 내보내기"
+  },
+  "optionsDecryptFile": {
+    "message": "파일 복호화"
+  },
+  "optionsRedactedJson": {
+    "message": "비식별화 JSON"
+  },
+  "optionsRedactedDescPrefix": {
+    "message": "Authorization, Cookie, API 키 및 토큰을 다음으로 바꿉니다: "
+  },
+  "optionsRedactedDescSuffix": {
+    "message": "."
+  },
+  "optionsDownloadJson": {
+    "message": "JSON 다운로드"
+  },
+  "optionsTestUrlTitle": {
+    "message": "테스트 URL 및 cURL 내보내기"
+  },
+  "optionsMatchingProfiles": {
+    "message": "일치하는 프로필: $1"
+  },
+  "optionsNone": {
+    "message": "없음"
+  },
+  "optionsCompiledRulesTitle": {
+    "message": "컴파일된 declarativeNetRequest 규칙 ($1)"
+  },
+  "optionsLabelRulesJson": {
+    "message": "규칙 JSON"
+  },
+  "optionsLabelRedactedJson": {
+    "message": "비식별화 JSON"
+  },
+  "authTitle": {
+    "message": "인증"
+  },
+  "authAddBearer": {
+    "message": "Bearer"
+  },
+  "authAddBasic": {
+    "message": "Basic"
+  },
+  "authAddApiKey": {
+    "message": "API 키"
+  },
+  "authEmpty": {
+    "message": "구성된 인증 헤더가 없습니다."
+  },
+  "authKindBearer": {
+    "message": "Bearer 토큰"
+  },
+  "authKindBasic": {
+    "message": "Basic 인증"
+  },
+  "authKindApiKey": {
+    "message": "API 키"
+  },
+  "authRemoveAria": {
+    "message": "인증 프리셋 제거"
+  },
+  "authTokenPlaceholder": {
+    "message": "토큰"
+  },
+  "authUsernamePlaceholder": {
+    "message": "사용자 이름"
+  },
+  "authPasswordPlaceholder": {
+    "message": "비밀번호"
+  },
+  "authKeyValuePlaceholder": {
+    "message": "키 값"
+  },
+  "conflictHeaderTitle": {
+    "message": "헤더 충돌"
+  },
+  "conflictOverlapping": {
+    "message": "겹치는 프로필"
+  },
+  "conflictMoreInSettings": {
+    "message": "설정에서 $1개 더 보기"
+  },
+  "headerAddHeader": {
+    "message": "헤더 추가"
+  },
+  "headerEmpty": {
+    "message": "구성된 헤더가 없습니다."
+  },
+  "headerEnableAria": {
+    "message": "$1 활성화"
+  },
+  "headerFallbackName": {
+    "message": "헤더"
+  },
+  "headerOperationAria": {
+    "message": "헤더 작업"
+  },
+  "headerDeleteAria": {
+    "message": "헤더 규칙 삭제"
+  },
+  "queryTitle": {
+    "message": "쿼리 매개변수"
+  },
+  "queryEmpty": {
+    "message": "쿼리 매개변수 재정의가 없습니다."
+  },
+  "queryEnableAria": {
+    "message": "쿼리 매개변수 $1 활성화"
+  },
+  "queryFallbackParam": {
+    "message": "매개변수"
+  },
+  "queryOperationAria": {
+    "message": "쿼리 매개변수 작업"
+  },
+  "queryKeyPlaceholder": {
+    "message": "키"
+  },
+  "queryValuePlaceholder": {
+    "message": "값"
+  },
+  "queryDeleteAria": {
+    "message": "쿼리 매개변수 삭제"
+  },
+  "queryAddParam": {
+    "message": "매개변수 추가"
+  },
+  "vaultPassphraseMin": {
+    "message": "암호구는 8자 이상이어야 합니다."
+  },
+  "vaultPassphraseMismatch": {
+    "message": "암호구가 일치하지 않습니다."
+  },
+  "vaultSavedExport": {
+    "message": "암호화된 내보내기 저장됨 (프로필 $1개)."
+  },
+  "vaultSelectFile": {
+    "message": "암호화된 .enc.json 파일을 선택하거나 붙여넣으세요."
+  },
+  "vaultEnterPassphrase": {
+    "message": "암호구를 입력하세요."
+  },
+  "vaultImported": {
+    "message": "프로필 $1개를 가져왔습니다."
+  },
+  "vaultImportedWithNote": {
+    "message": "프로필 $1개를 가져왔습니다 — \"$2\"."
+  },
+  "vaultEncryptedExport": {
+    "message": "암호화된 내보내기"
+  },
+  "vaultDecryptImport": {
+    "message": "복호화 및 가져오기"
+  },
+  "vaultPassphraseLabel": {
+    "message": "암호구 (8자 이상)"
+  },
+  "vaultConfirmPassphrase": {
+    "message": "암호구 확인"
+  },
+  "vaultNotePlaceholder": {
+    "message": "스테이징 프로필"
+  },
+  "vaultEncrypting": {
+    "message": "암호화 중…"
+  },
+  "vaultDownloadEncJson": {
+    "message": ".enc.json 다운로드"
+  },
+  "vaultFileOrJson": {
+    "message": "파일 또는 JSON"
+  },
+  "vaultPassphrase": {
+    "message": "암호구"
+  },
+  "vaultDecrypting": {
+    "message": "복호화 중…"
+  },
+  "vaultImport": {
+    "message": "가져오기"
+  },
+  "validationHeaderNameEmpty": {
+    "message": "헤더 이름은 비워 둘 수 없습니다."
+  },
+  "validationHeaderNameCrlf": {
+    "message": "헤더 이름에 허용되지 않는 CR/LF 문자가 포함되어 있습니다."
+  },
+  "validationHeaderNameWhitespace": {
+    "message": "헤더 이름에는 공백을 포함할 수 없습니다."
+  },
+  "validationHeaderNameChars": {
+    "message": "헤더 이름 \"$1\"에 RFC 7230 토큰 구문을 벗어난 문자가 포함되어 있습니다."
+  },
+  "validationHeaderValueCrlf": {
+    "message": "헤더 값에 허용되지 않는 CR/LF 문자가 포함되어 있습니다(CRLF 주입 차단)."
+  },
+  "validationHeaderValueControl": {
+    "message": "헤더 값에 허용되지 않는 ASCII 제어 문자 또는 NUL 바이트가 포함되어 있습니다."
+  },
+  "validationQueryKeyEmpty": {
+    "message": "쿼리 매개변수 키는 비워 둘 수 없습니다."
+  },
+  "validationQueryKeyControl": {
+    "message": "쿼리 매개변수 키에 허용되지 않는 제어 문자가 포함되어 있습니다."
+  },
+  "validationQueryValueControl": {
+    "message": "쿼리 매개변수 값에 허용되지 않는 제어 문자가 포함되어 있습니다."
+  },
+  "validationDomainEmpty": {
+    "message": "도메인은 비워 둘 수 없습니다."
+  },
+  "validationDomainInvalid": {
+    "message": "잘못된 도메인 \"$1\"입니다. \"api.example.com\" 또는 \"localhost\" 같은 호스트 이름을 입력하세요."
+  },
+  "validationRegexEmpty": {
+    "message": "정규식 필터는 비워 둘 수 없습니다."
+  },
+  "validationRegexControl": {
+    "message": "정규식 필터에는 CR, LF 또는 NUL 바이트를 포함할 수 없습니다."
+  },
+  "validationRegexInvalidFallback": {
+    "message": "잘못된 정규식"
+  },
+  "validationRegexSyntax": {
+    "message": "잘못된 정규식 구문: $1"
+  },
+  "validationRegexBackreference": {
+    "message": "역참조 \"$1\"은 Chrome/Edge RE2 regexFilter에서 지원되지 않습니다."
+  },
+  "validationRegexLookaround": {
+    "message": "lookahead/lookbehind 어서션은 Chrome/Edge RE2 regexFilter에서 지원되지 않습니다."
+  },
+  "conflictTargetRequestHeader": {
+    "message": "요청 헤더"
+  },
+  "conflictTargetResponseHeader": {
+    "message": "응답 헤더"
+  },
+  "conflictTargetQueryParam": {
+    "message": "쿼리 매개변수"
+  },
+  "conflictAllUrls": {
+    "message": "모든 URL"
+  },
+  "conflictUrlFilterOverlap": {
+    "message": "(URL/정규식 필터 겹침)"
+  },
+  "conflictMessageBothAppend": {
+    "message": "\"$1\"과 \"$2\" 모두 $5에서 $3 \"$4\"을(를) append합니다. 값은 우선순위 순으로 결합됩니다."
+  },
+  "conflictMessageOverride": {
+    "message": "\"$1\"($2)이(가) $7에서 \"$3\"($4)의 $5 \"$6\"을(를) 덮어씁니다."
+  },
+  "conflictSuggestionAppend": {
+    "message": "결합된 헤더 값이 의도한 것인지 확인하거나 도메인 범위를 좁히세요."
+  },
+  "conflictSuggestionOverride": {
+    "message": "URL/도메인 범위를 좁히거나, 프로필 하나를 비활성화하거나, 우선순위를 조정해 의도한 $1이(가) 우선하도록 하세요."
+  },
+  "authErrorBearerMissingToken": {
+    "message": "Bearer 토큰 프리셋에 토큰 값이 없습니다."
+  },
+  "authErrorBasicMissing": {
+    "message": "Basic 인증 프리셋에는 사용자 이름 또는 비밀번호가 필요합니다."
+  },
+  "authErrorBasicCrlf": {
+    "message": "Basic 인증 자격 증명에는 CR/LF 문자를 포함할 수 없습니다."
+  },
+  "authErrorApiKeyMissingHeader": {
+    "message": "API 키 프리셋에는 헤더 이름이 필요합니다."
+  },
+  "authErrorApiKeyMissingValue": {
+    "message": "API 키 프리셋에는 API 키 값이 필요합니다."
+  },
+  "authCommentBearer": {
+    "message": "인증 프리셋: Bearer 토큰"
+  },
+  "authCommentBasic": {
+    "message": "인증 프리셋: Basic ($1)"
+  },
+  "authCommentApiKey": {
+    "message": "인증 프리셋: $1"
+  },
+  "importWarnInvalidDomain": {
+    "message": "프로필 \"$1\": 잘못된 도메인 필터 \"$2\"을(를) 건너뛰었습니다."
+  },
+  "importWarnUnsupportedResourceType": {
+    "message": "프로필 \"$1\": 지원되지 않는 resourceType 필터 \"$2\"을(를) 건너뛰었습니다."
+  },
+  "importWarnNegativeRegex": {
+    "message": "프로필 \"$1\": MV3 declarativeNetRequest는 부정 정규식 제외(\"$2\")를 지원하지 않습니다. \"제외 도메인\"을 사용해 범위를 좁히세요."
+  },
+  "importWarnIncompatibleRegex": {
+    "message": "프로필 \"$1\": 호환되지 않는 정규식 필터 \"$2\"($3)을(를) 건너뛰었습니다."
+  },
+  "importWarnUnsupportedFilterType": {
+    "message": "프로필 \"$1\": ModHeader 필터 유형 \"$2\"은(는) MV3 declarativeNetRequest에서 지원되지 않아 건너뛰었습니다."
+  },
+  "importWarnCombinedRegex": {
+    "message": "프로필 \"$1\": ModHeader URL 정규식 필터 $2개를 단일 RE2 대체 regexFilter로 결합했습니다."
+  },
+  "importErrorModHeaderInvalidJson": {
+    "message": "ModHeader 가져오기 실패: 입력이 유효한 JSON이 아닙니다."
+  },
+  "importErrorNoModHeaderProfiles": {
+    "message": "ModHeader 프로필을 찾을 수 없습니다. headers/respHeaders/filters가 포함된 ModHeader 프로필 객체 배열이 필요합니다."
+  },
+  "importDefaultModHeaderProfileName": {
+    "message": "가져온 ModHeader 프로필 $1"
+  },
+  "importModHeaderDescription": {
+    "message": "ModHeader JSON에서 가져옴"
+  },
+  "importDefaultProfileName": {
+    "message": "가져온 프로필 $1"
+  },
+  "importErrorInvalidJson": {
+    "message": "가져오기 실패: 입력이 유효한 JSON이 아닙니다."
+  },
+  "importErrorEncryptedVault": {
+    "message": "이 파일은 암호화된 HeaderGuard 볼트(.headerguard.enc.json)입니다. 암호화된 볼트의 복호화 탭에서 암호구를 입력해 사용하세요."
+  },
+  "importWarnRedactedBundle": {
+    "message": "비식별화 번들에서 가져왔습니다: 민감한 헤더 및 인증 값에 \"<REDACTED>\" 자리 표시자가 있으므로 사용 전에 교체해야 합니다."
+  },
+  "importErrorUnrecognizedFormat": {
+    "message": "인식할 수 없는 JSON 형식입니다. 지원 형식: 이전 ModHeader JSON 내보내기 또는 HeaderGuard JSON 내보내기."
+  },
+  "ruleInvalidHeaderNameFallback": {
+    "message": "잘못된 헤더 이름 \"$1\"입니다."
+  },
+  "ruleHeaderValueError": {
+    "message": "헤더 \"$1\": $2"
+  },
+  "ruleIncludeDomainError": {
+    "message": "포함 도메인 오류: $1"
+  },
+  "ruleExcludeDomainError": {
+    "message": "제외 도메인 오류: $1"
+  },
+  "ruleMutuallyExclusiveFilters": {
+    "message": "프로필에 urlFilter와 regexFilter가 모두 지정되었지만 Manifest V3 declarativeNetRequest에서는 상호 배타적입니다."
+  },
+  "ruleUrlFilterControlChars": {
+    "message": "urlFilter에 허용되지 않는 CR, LF 또는 NUL 문자가 포함되어 있습니다."
+  },
+  "ruleInvalidRegexFallback": {
+    "message": "잘못된 RE2 regexFilter입니다."
+  },
+  "ruleUnsupportedResourceType": {
+    "message": "지원되지 않는 declarativeNetRequest resourceType \"$1\"입니다."
+  },
+  "ruleInvalidQueryKeyFallback": {
+    "message": "잘못된 쿼리 매개변수 키 \"$1\"입니다."
+  },
+  "ruleQueryValueError": {
+    "message": "쿼리 매개변수 \"$1\": $2"
+  },
+  "ruleKindHeaders": {
+    "message": "헤더"
+  },
+  "ruleKindQuery": {
+    "message": "쿼리"
+  },
+  "ruleRegexQuotaExceeded": {
+    "message": "정규식 규칙 할당량($1)을 초과하여 \"$3\"의 $2 규칙을 삭제했습니다."
+  },
+  "ruleDynamicQuotaExceeded": {
+    "message": "동적 규칙 할당량($1)을 초과하여 \"$3\"의 $2 규칙을 삭제했습니다."
+  },
+  "vaultErrorMalformedBase64": {
+    "message": "볼트 봉투 내의 base64 인코딩이 잘못되었습니다."
+  },
+  "vaultErrorWebCryptoUnavailable": {
+    "message": "이 런타임에서는 Web Crypto API(crypto.subtle)를 사용할 수 없습니다."
+  },
+  "vaultErrorPassphraseRequiredEncrypt": {
+    "message": "HeaderGuard 볼트를 암호화하려면 암호구가 필요합니다."
+  },
+  "vaultErrorPassphraseRequiredDecrypt": {
+    "message": "볼트를 복호화하려면 암호구가 필요합니다."
+  },
+  "vaultErrorInvalidJson": {
+    "message": "볼트 파일이 유효한 JSON이 아닙니다."
+  },
+  "vaultErrorInvalidFormat": {
+    "message": "잘못되었거나 지원되지 않는 HeaderGuard 암호화 볼트 형식입니다."
+  },
+  "vaultErrorInvalidParams": {
+    "message": "볼트 암호화 매개변수가 잘못되었거나 잘렸습니다."
+  },
+  "vaultErrorDecryptionFailed": {
+    "message": "복호화 실패: 잘못된 암호구이거나 볼트 파일이 손상/변조되었습니다."
+  },
+  "vaultErrorPayloadInvalidJson": {
+    "message": "복호화된 볼트 페이로드가 유효한 JSON이 아닙니다."
+  },
+  "vaultErrorPayloadMissingProfiles": {
+    "message": "복호화된 볼트 페이로드에 profiles 배열이 없습니다."
+  },
+  "defaultProfileName": {
+    "message": "기본"
+  },
+  "defaultNewProfileName": {
+    "message": "새 프로필"
+  },
+  "profileDefaultName": {
+    "message": "프로필 $1"
+  },
+  "profileCopyName": {
+    "message": "$1 (복사본)"
+  },
+  "badgePausedText": {
+    "message": "중지"
+  },
+  "badgeTitlePaused": {
+    "message": "HeaderGuard — 일시중지됨 (모든 규칙 중단)"
+  },
+  "badgeTitleActive": {
+    "message": "HeaderGuard — $1 ($2)"
+  },
+  "badgeTitleProfilesOne": {
+    "message": "활성 프로필 1개"
+  },
+  "badgeTitleProfilesMany": {
+    "message": "활성 프로필 $1개"
+  },
+  "badgeTitleRulesOne": {
+    "message": "DNR 규칙 1개"
+  },
+  "badgeTitleRulesMany": {
+    "message": "DNR 규칙 $1개"
+  },
+  "badgeTitleNoActiveRules": {
+    "message": "HeaderGuard — 활성 규칙 없음"
+  },
+  "badgeConflictOne": {
+    "message": "충돌 1개 감지됨"
+  },
+  "badgeConflictMany": {
+    "message": "충돌 $1개 감지됨"
+  }
+}

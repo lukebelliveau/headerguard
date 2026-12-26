@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { createId } from '../../core/defaults';
 import { materializeAuthPreset } from '../../core/authPresets';
 import type { AuthPreset, AuthPresetType } from '../../types/models';
+import { t } from '../i18n';
 
 interface AuthPresetQuickAddProps {
   presets: AuthPreset[];
@@ -62,16 +63,16 @@ export const AuthPresetQuickAdd: React.FC<AuthPresetQuickAddProps> = ({
     <div>
       {!compact && (
         <div className="section-head">
-          <span className="section-title">Authentication</span>
+          <span className="section-title">{t('authTitle')}</span>
           <div className="auth-quick-bar">
             <button type="button" className="btn btn-xs" onClick={() => addPreset('bearer')}>
-              + Bearer
+              + {t('authAddBearer')}
             </button>
             <button type="button" className="btn btn-xs" onClick={() => addPreset('basic')}>
-              + Basic
+              + {t('authAddBasic')}
             </button>
             <button type="button" className="btn btn-xs" onClick={() => addPreset('apiKey')}>
-              + API key
+              + {t('authAddApiKey')}
             </button>
           </div>
         </div>
@@ -79,7 +80,7 @@ export const AuthPresetQuickAdd: React.FC<AuthPresetQuickAddProps> = ({
 
       {presets.length === 0 ? (
         <div className="dim" style={{ fontSize: 12, padding: '6px 0' }}>
-          No authentication headers configured.
+          {t('authEmpty')}
         </div>
       ) : (
         presets.map((preset) => {
@@ -97,10 +98,10 @@ export const AuthPresetQuickAdd: React.FC<AuthPresetQuickAddProps> = ({
                   />
                   <span className="auth-kind">
                     {preset.type === 'bearer'
-                      ? 'Bearer token'
+                      ? t('authKindBearer')
                       : preset.type === 'basic'
-                        ? 'Basic auth'
-                        : 'API key'}
+                        ? t('authKindBasic')
+                        : t('authKindApiKey')}
                   </span>
                 </label>
                 <div className="field-row" style={{ gap: 4 }}>
@@ -109,13 +110,13 @@ export const AuthPresetQuickAdd: React.FC<AuthPresetQuickAddProps> = ({
                     className="btn btn-ghost btn-xs"
                     onClick={() => toggleReveal(preset.id)}
                   >
-                    {revealed ? 'Hide' : 'Show'}
+                    {revealed ? t('commonHide') : t('commonShow')}
                   </button>
                   <button
                     type="button"
                     className="btn btn-ghost btn-xs"
                     onClick={() => removePreset(preset.id)}
-                    aria-label="Remove auth preset"
+                    aria-label={t('authRemoveAria')}
                   >
                     ×
                   </button>
@@ -126,7 +127,7 @@ export const AuthPresetQuickAdd: React.FC<AuthPresetQuickAddProps> = ({
                 <input
                   type={revealed ? 'text' : 'password'}
                   className="mono"
-                  placeholder="Token"
+                  placeholder={t('authTokenPlaceholder')}
                   value={preset.token ?? ''}
                   onChange={(e) => updatePreset(preset.id, { token: e.target.value })}
                 />
@@ -137,14 +138,14 @@ export const AuthPresetQuickAdd: React.FC<AuthPresetQuickAddProps> = ({
                   <input
                     type="text"
                     className="mono"
-                    placeholder="Username"
+                    placeholder={t('authUsernamePlaceholder')}
                     value={preset.username ?? ''}
                     onChange={(e) => updatePreset(preset.id, { username: e.target.value })}
                   />
                   <input
                     type={revealed ? 'text' : 'password'}
                     className="mono"
-                    placeholder="Password"
+                    placeholder={t('authPasswordPlaceholder')}
                     value={preset.password ?? ''}
                     onChange={(e) => updatePreset(preset.id, { password: e.target.value })}
                   />
@@ -163,7 +164,7 @@ export const AuthPresetQuickAdd: React.FC<AuthPresetQuickAddProps> = ({
                   <input
                     type={revealed ? 'text' : 'password'}
                     className="mono"
-                    placeholder="Key value"
+                    placeholder={t('authKeyValuePlaceholder')}
                     value={preset.apiKey ?? ''}
                     onChange={(e) => updatePreset(preset.id, { apiKey: e.target.value })}
                   />
@@ -186,15 +187,15 @@ export const AuthPresetQuickAdd: React.FC<AuthPresetQuickAddProps> = ({
       {compact && (
         <div className="auth-quick-bar" style={{ marginTop: 8 }}>
           <button type="button" className="btn-link" onClick={() => addPreset('bearer')}>
-            + Bearer
+            + {t('authAddBearer')}
           </button>
           <span className="dim">·</span>
           <button type="button" className="btn-link" onClick={() => addPreset('basic')}>
-            + Basic
+            + {t('authAddBasic')}
           </button>
           <span className="dim">·</span>
           <button type="button" className="btn-link" onClick={() => addPreset('apiKey')}>
-            + API key
+            + {t('authAddApiKey')}
           </button>
         </div>
       )}

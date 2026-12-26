@@ -38,6 +38,31 @@ if (manifest.manifest_version !== 3) {
   fail(`Expected manifest_version 3, got ${manifest.manifest_version}`);
 }
 
+if (manifest.default_locale !== 'en') {
+  fail(`Expected default_locale "en", got ${manifest.default_locale}`);
+}
+
+const REQUIRED_LOCALES = ['en', 'ja', 'zh_CN', 'de', 'fr', 'es', 'pt_BR', 'ko'];
+for (const locale of REQUIRED_LOCALES) {
+  const messagesPath = assertFile(`_locales/${locale}/messages.json`, `${locale} locale messages`);
+  let messages;
+  try {
+    messages = JSON.parse(readFileSync(messagesPath, 'utf8'));
+  } catch {
+    fail(`Invalid JSON in dist/_locales/${locale}/messages.json`);
+  }
+  for (const key of ['extName', 'extShortName', 'extDescription', 'extActionTitle']) {
+    if (typeof messages[key]?.message !== 'string' || messages[key].message.length === 0) {
+      fail(`Missing or empty "${key}" in dist/_locales/${locale}/messages.json`);
+    }
+  }
+  if (messages.extDescription.message.length > 132) {
+    fail(
+      `extDescription in ${locale} exceeds 132 characters (${messages.extDescription.message.length})`
+    );
+  }
+}
+
 const requiredPerms = [
   'declarativeNetRequest',
   'declarativeNetRequestWithHostAccess',
@@ -114,3 +139,4 @@ console.log(`  - service_worker:   dist/${manifest.background.service_worker}`);
 console.log(`  - popup:            dist/${manifest.action.default_popup}`);
 console.log(`  - options:          dist/${optionsRel}`);
 console.log(`  - icons verified:   ${[...iconPaths].join(', ')}`);
+console.log(`  - locales verified: ${REQUIRED_LOCALES.join(', ')}`);

@@ -1,4 +1,5 @@
 import type { HeaderGuardState, Profile } from '../types/models';
+import { t } from './i18n';
 
 export const PROFILE_COLORS = [
   '#2563eb', // blue
@@ -19,7 +20,7 @@ export function createId(prefix = 'hg'): string {
 }
 
 export function createEmptyProfile(
-  name = 'New Profile',
+  name = t('defaultNewProfileName'),
   priority = 10,
   colorIndex = 0,
   enabled = true
@@ -54,7 +55,7 @@ export function createEmptyProfile(
 }
 
 export function createDefaultState(): HeaderGuardState {
-  const defaultProfile = createEmptyProfile('Default', 10, 0, true);
+  const defaultProfile = createEmptyProfile(t('defaultProfileName'), 10, 0, true);
   defaultProfile.id = 'prof_default';
 
   return {

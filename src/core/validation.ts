@@ -1,4 +1,5 @@
 import { ALL_DNR_RESOURCE_TYPES, type DnrResourceType } from '../types/models';
+import { t } from './i18n';
 
 /**
  * RFC 7230 Section 3.2.6 HTTP token characters (`tchar`).
@@ -31,18 +32,18 @@ export function isValidHeaderName(name: string): boolean {
 
 export function validateHeaderName(name: string): ValidationResult {
   if (!name || name.length === 0) {
-    return { valid: false, error: 'Header name cannot be empty.' };
+    return { valid: false, error: t('validationHeaderNameEmpty') };
   }
   if (/[\r\n]/.test(name)) {
-    return { valid: false, error: 'Header name contains forbidden CR/LF characters.' };
+    return { valid: false, error: t('validationHeaderNameCrlf') };
   }
   if (/\s/.test(name)) {
-    return { valid: false, error: 'Header name cannot contain whitespace.' };
+    return { valid: false, error: t('validationHeaderNameWhitespace') };
   }
   if (!RFC7230_HEADER_NAME_REGEX.test(name)) {
     return {
       valid: false,
-      error: `Header name "${name}" contains characters outside RFC 7230 token syntax.`,
+      error: t('validationHeaderNameChars', [name]),
     };
   }
   return { valid: true };
@@ -52,13 +53,13 @@ export function validateHeaderValue(value: string): ValidationResult {
   if (/[\r\n]/.test(value)) {
     return {
       valid: false,
-      error: 'Header value contains forbidden CR/LF characters (CRLF injection blocked).',
+      error: t('validationHeaderValueCrlf'),
     };
   }
   if (FORBIDDEN_HEADER_VALUE_CHARS.test(value)) {
     return {
       valid: false,
-      error: 'Header value contains forbidden ASCII control characters or NUL bytes.',
+      error: t('validationHeaderValueControl'),
     };
   }
   return { valid: true };
@@ -66,17 +67,17 @@ export function validateHeaderValue(value: string): ValidationResult {
 
 export function validateQueryParamKey(key: string): ValidationResult {
   if (!key || key.length === 0) {
-    return { valid: false, error: 'Query parameter key cannot be empty.' };
+    return { valid: false, error: t('validationQueryKeyEmpty') };
   }
   if (FORBIDDEN_HEADER_VALUE_CHARS.test(key) || /[\r\n]/.test(key)) {
-    return { valid: false, error: 'Query parameter key contains forbidden control characters.' };
+    return { valid: false, error: t('validationQueryKeyControl') };
   }
   return { valid: true };
 }
 
 export function validateQueryParamValue(value: string): ValidationResult {
   if (FORBIDDEN_HEADER_VALUE_CHARS.test(value) || /[\r\n]/.test(value)) {
-    return { valid: false, error: 'Query parameter value contains forbidden control characters.' };
+    return { valid: false, error: t('validationQueryValueControl') };
   }
   return { valid: true };
 }
@@ -94,12 +95,12 @@ export function normalizeDomain(raw: string): string {
 export function validateDomain(domain: string): ValidationResult {
   const normalized = domain.trim().toLowerCase();
   if (!normalized) {
-    return { valid: false, error: 'Domain cannot be empty.' };
+    return { valid: false, error: t('validationDomainEmpty') };
   }
   if (!DOMAIN_REGEX.test(normalized)) {
     return {
       valid: false,
-      error: `Invalid domain "${domain}". Use a bare hostname like "api.example.com" or "localhost".`,
+      error: t('validationDomainInvalid', [domain]),
     };
   }
   return { valid: true };
@@ -111,16 +112,16 @@ export function validateDomain(domain: string): ValidationResult {
  */
 export function validateRe2Regex(pattern: string): ValidationResult {
   if (!pattern || pattern.trim().length === 0) {
-    return { valid: false, error: 'Regex filter cannot be empty.' };
+    return { valid: false, error: t('validationRegexEmpty') };
   }
   if (/[\r\n\0]/.test(pattern)) {
-    return { valid: false, error: 'Regex filter cannot contain CR, LF, or NUL bytes.' };
+    return { valid: false, error: t('validationRegexControl') };
   }
   try {
     new RegExp(pattern);
   } catch (err) {
-    const message = err instanceof Error ? err.message : 'Invalid regular expression';
-    return { valid: false, error: `Invalid regex syntax: ${message}` };
+    const message = err instanceof Error ? err.message : t('validationRegexInvalidFallback');
+    return { valid: false, error: t('validationRegexSyntax', [message]) };
   }
 
   // Scan outside character classes for RE2-unsupported lookarounds and backreferences
@@ -132,7 +133,7 @@ export function validateRe2Regex(pattern: string): ValidationResult {
       if (!inCharClass && next !== undefined && /[1-9]/.test(next)) {
         return {
           valid: false,
-          error: `Backreference "\\${next}" is not supported by Chrome/Edge RE2 regexFilter.`,
+          error: t('validationRegexBackreference', [`\\${next}`]),
         };
       }
       i++; // skip escaped character
@@ -152,7 +153,7 @@ export function validateRe2Regex(pattern: string): ValidationResult {
       if (ahead2 === '(?=' || ahead2 === '(?!' || ahead3 === '(?<=' || ahead3 === '(?<!') {
         return {
           valid: false,
-          error: 'Lookahead/lookbehind assertions are not supported by Chrome/Edge RE2 regexFilter.',
+          error: t('validationRegexLookaround'),
         };
       }
     }

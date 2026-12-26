@@ -1,4 +1,5 @@
 import type { EncryptedVaultEnvelope, Profile, RedactedBundle } from '../types/models';
+import { t } from './i18n';
 
 export const VAULT_FORMAT = 'headerguard-vault' as const;
 export const VAULT_VERSION = 1 as const;
@@ -42,7 +43,7 @@ function base64ToBytes(base64: string): Uint8Array {
   try {
     binary = atob(base64);
   } catch {
-    throw new VaultDecryptionError('Malformed base64 encoding inside vault envelope.');
+    throw new VaultDecryptionError(t('vaultErrorMalformedBase64'));
   }
   const bytes = new Uint8Array(binary.length);
   for (let i = 0; i < binary.length; i++) {
@@ -53,7 +54,7 @@ function base64ToBytes(base64: string): Uint8Array {
 
 function getWebCrypto(): Crypto {
   if (!globalThis.crypto || !globalThis.crypto.subtle) {
-    throw new Error('Web Crypto API (crypto.subtle) is unavailable in this runtime.');
+    throw new Error(t('vaultErrorWebCryptoUnavailable'));
   }
   return globalThis.crypto;
 }
@@ -102,7 +103,7 @@ export async function encryptVault(
   options?: { note?: string }
 ): Promise<EncryptedVaultEnvelope> {
   if (!passphrase || passphrase.length === 0) {
-    throw new Error('Passphrase is required to encrypt a HeaderGuard vault.');
+    throw new Error(t('vaultErrorPassphraseRequiredEncrypt'));
   }
 
   const cryptoApi = getWebCrypto();
@@ -156,7 +157,7 @@ export async function decryptVault(
   passphrase: string
 ): Promise<DecryptedVaultResult> {
   if (!passphrase || passphrase.length === 0) {
-    throw new VaultDecryptionError('Passphrase is required to decrypt the vault.');
+    throw new VaultDecryptionError(t('vaultErrorPassphraseRequiredDecrypt'));
   }
 
   let envelope: Partial<EncryptedVaultEnvelope>;
@@ -164,7 +165,7 @@ export async function decryptVault(
     try {
       envelope = JSON.parse(envelopeInput) as Partial<EncryptedVaultEnvelope>;
     } catch {
-      throw new VaultDecryptionError('Vault file is not valid JSON.');
+      throw new VaultDecryptionError(t('vaultErrorInvalidJson'));
     }
   } else {
     envelope = envelopeInput;
@@ -184,9 +185,7 @@ export async function decryptVault(
     typeof envelope.cipher.iv !== 'string' ||
     typeof envelope.ciphertext !== 'string'
   ) {
-    throw new VaultDecryptionError(
-      'Invalid or unsupported HeaderGuard encrypted vault format.'
-    );
+    throw new VaultDecryptionError(t('vaultErrorInvalidFormat'));
   }
 
   const salt = base64ToBytes(envelope.kdf.salt);
@@ -194,7 +193,7 @@ export async function decryptVault(
   const ciphertext = base64ToBytes(envelope.ciphertext);
 
   if (salt.length !== SALT_BYTES || iv.length !== IV_BYTES || ciphertext.length < 16) {
-    throw new VaultDecryptionError('Vault cryptographic parameters are invalid or truncated.');
+    throw new VaultDecryptionError(t('vaultErrorInvalidParams'));
   }
 
   const cryptoApi = getWebCrypto();
@@ -212,20 +211,18 @@ export async function decryptVault(
       ciphertext as BufferSource
     );
   } catch {
-    throw new VaultDecryptionError(
-      'Decryption failed: invalid passphrase or corrupted/tampered vault file.'
-    );
+    throw new VaultDecryptionError(t('vaultErrorDecryptionFailed'));
   }
 
   let payload: VaultPlaintextPayload;
   try {
     payload = JSON.parse(new TextDecoder().decode(decryptedBuf)) as VaultPlaintextPayload;
   } catch {
-    throw new VaultDecryptionError('Decrypted vault payload is not valid JSON.');
+    throw new VaultDecryptionError(t('vaultErrorPayloadInvalidJson'));
   }
 
   if (!Array.isArray(payload.profiles)) {
-    throw new VaultDecryptionError('Decrypted vault payload does not contain a profiles array.');
+    throw new VaultDecryptionError(t('vaultErrorPayloadMissingProfiles'));
   }
 
   return {

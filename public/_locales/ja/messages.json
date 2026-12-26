@@ -1,0 +1,734 @@
+{
+  "extName": {
+    "message": "HeaderGuard"
+  },
+  "extShortName": {
+    "message": "HeaderGuard"
+  },
+  "extDescription": {
+    "message": "広告なし・テレメトリなしで、HTTPヘッダー、クエリパラメータ、認証プロファイルを切り替えるChrome・Edge向け拡張機能。"
+  },
+  "extActionTitle": {
+    "message": "HeaderGuard — HTTPヘッダー・認証プロファイル切り替え"
+  },
+  "popupTitle": {
+    "message": "HeaderGuard"
+  },
+  "optionsTitle": {
+    "message": "HeaderGuard — 設定"
+  },
+  "commonPaused": {
+    "message": "一時停止中"
+  },
+  "commonAllSites": {
+    "message": "すべてのサイト"
+  },
+  "commonClose": {
+    "message": "閉じる"
+  },
+  "commonAdd": {
+    "message": "追加"
+  },
+  "commonCopy": {
+    "message": "コピー"
+  },
+  "commonCopied": {
+    "message": "$1 をコピーしました"
+  },
+  "commonClipboardUnavailable": {
+    "message": "クリップボードを利用できません"
+  },
+  "commonCopyJson": {
+    "message": "JSONをコピー"
+  },
+  "commonHide": {
+    "message": "非表示"
+  },
+  "commonShow": {
+    "message": "表示"
+  },
+  "commonRemovedPlaceholder": {
+    "message": "（削除済み）"
+  },
+  "commonNoteOptional": {
+    "message": "メモ（任意）"
+  },
+  "commonMerge": {
+    "message": "マージ"
+  },
+  "commonReplaceAll": {
+    "message": "すべて置き換え"
+  },
+  "commonRequestHeaders": {
+    "message": "リクエストヘッダー"
+  },
+  "commonResponseHeaders": {
+    "message": "レスポンスヘッダー"
+  },
+  "commonValuePlaceholder": {
+    "message": "値"
+  },
+  "popupMasterSwitchAria": {
+    "message": "全体マスタースイッチ"
+  },
+  "popupPauseAll": {
+    "message": "すべて一時停止"
+  },
+  "popupResume": {
+    "message": "再開"
+  },
+  "popupSettings": {
+    "message": "設定"
+  },
+  "popupActiveProfileAria": {
+    "message": "アクティブなプロファイル"
+  },
+  "popupProfileOffOption": {
+    "message": "$1（オフ）"
+  },
+  "popupDisableProfileTitle": {
+    "message": "このプロファイルを無効化"
+  },
+  "popupEnableProfileTitle": {
+    "message": "このプロファイルを有効化"
+  },
+  "popupToggleProfileAria": {
+    "message": "$1 を切り替え"
+  },
+  "popupNewProfileTitle": {
+    "message": "新しいプロファイル"
+  },
+  "popupProfileOff": {
+    "message": "プロファイル無効"
+  },
+  "popupMatchesHost": {
+    "message": "$1 に一致"
+  },
+  "popupAllSitesHost": {
+    "message": "すべてのサイト（$1）"
+  },
+  "popupScopedSkips": {
+    "message": "スコープ: $1 — $2 は対象外"
+  },
+  "popupOtherUrls": {
+    "message": "他のURL"
+  },
+  "popupOnlyThisSite": {
+    "message": "このサイトのみ"
+  },
+  "popupMatchSite": {
+    "message": "サイトを追加"
+  },
+  "popupTabRequest": {
+    "message": "リクエスト"
+  },
+  "popupTabResponse": {
+    "message": "レスポンス"
+  },
+  "popupTabAuth": {
+    "message": "認証"
+  },
+  "popupTabQuery": {
+    "message": "クエリ"
+  },
+  "popupHeaderNamePlaceholder": {
+    "message": "ヘッダー名"
+  },
+  "popupCopyCurl": {
+    "message": "cURLをコピー"
+  },
+  "popupCopiedCurlCount": {
+    "message": "cURL をコピーしました（$1）"
+  },
+  "popupCopiedCurlNoHeaders": {
+    "message": "cURL をコピーしました（ヘッダーなし）"
+  },
+  "popupInvalidRuleOne": {
+    "message": "無効なルール 1 件"
+  },
+  "popupInvalidRulesMany": {
+    "message": "無効なルール $1 件"
+  },
+  "popupNoActiveOverrides": {
+    "message": "有効な上書きなし"
+  },
+  "popupOverrideOne": {
+    "message": "上書き 1 件が有効"
+  },
+  "popupOverridesMany": {
+    "message": "上書き $1 件が有効"
+  },
+  "resourcePage": {
+    "message": "ページ"
+  },
+  "resourceFetch": {
+    "message": "Fetch / XHR"
+  },
+  "resourceIframe": {
+    "message": "iframe"
+  },
+  "resourceScript": {
+    "message": "スクリプト"
+  },
+  "resourceStylesheet": {
+    "message": "CSS"
+  },
+  "resourceImage": {
+    "message": "画像"
+  },
+  "resourceFont": {
+    "message": "フォント"
+  },
+  "resourceWebSocket": {
+    "message": "WebSocket"
+  },
+  "resourceMedia": {
+    "message": "メディア"
+  },
+  "resourceOther": {
+    "message": "その他"
+  },
+  "optionsInvalidUrl": {
+    "message": "無効なURL"
+  },
+  "optionsInvalidDomain": {
+    "message": "無効なドメイン"
+  },
+  "optionsImportedSummary": {
+    "message": "$2 から $1 件のプロファイルをインポートしました。"
+  },
+  "optionsPauseAllTitle": {
+    "message": "すべてのルールを一時停止"
+  },
+  "optionsResumeRulesTitle": {
+    "message": "ルールを再開"
+  },
+  "optionsToggleAria": {
+    "message": "HeaderGuard を切り替え"
+  },
+  "optionsProfiles": {
+    "message": "プロファイル"
+  },
+  "optionsNewProfile": {
+    "message": "新規"
+  },
+  "optionsEnableProfileAria": {
+    "message": "$1 を有効化"
+  },
+  "optionsRulesActive": {
+    "message": "ルール $1 / $2 件が有効"
+  },
+  "optionsNoProfileSelected": {
+    "message": "プロファイルが選択されていません"
+  },
+  "optionsDuplicate": {
+    "message": "複製"
+  },
+  "optionsDelete": {
+    "message": "削除"
+  },
+  "optionsTabRules": {
+    "message": "ルールとスコープ"
+  },
+  "optionsTabTransfer": {
+    "message": "インポート / エクスポート"
+  },
+  "optionsTabDebug": {
+    "message": "デバッグ"
+  },
+  "optionsName": {
+    "message": "名前"
+  },
+  "optionsPriority": {
+    "message": "優先度（競合時は高い方が優先）"
+  },
+  "optionsDescriptionPlaceholder": {
+    "message": "説明（任意）"
+  },
+  "optionsColorAria": {
+    "message": "色 $1"
+  },
+  "optionsDomainScopeTitle": {
+    "message": "ドメインとURLのスコープ"
+  },
+  "optionsDomainScopeHint": {
+    "message": "空欄の場合はすべてのサイトに適用"
+  },
+  "optionsIncludeDomains": {
+    "message": "対象ドメイン"
+  },
+  "optionsExcludeDomains": {
+    "message": "除外ドメイン"
+  },
+  "optionsUrlFilter": {
+    "message": "URLフィルター（任意）"
+  },
+  "optionsRegexFilter": {
+    "message": "RE2正規表現フィルター（任意）"
+  },
+  "optionsResourceTypes": {
+    "message": "リソースタイプ（未選択 = すべて）"
+  },
+  "optionsImportTitle": {
+    "message": "ModHeader または JSON からインポート"
+  },
+  "optionsImportHint": {
+    "message": "従来の ModHeader エクスポートまたは HeaderGuard JSON ファイルを貼り付けるか選択してください。"
+  },
+  "optionsImportDetected": {
+    "message": "$1 を検出: プロファイル $2 件、リクエストヘッダー $3 件、レスポンスヘッダー $4 件。"
+  },
+  "optionsMergeProfiles": {
+    "message": "プロファイルをマージ"
+  },
+  "optionsEncryptedTeamBundle": {
+    "message": "暗号化チームバンドル"
+  },
+  "optionsEncryptedTeamDesc": {
+    "message": "パスフレーズで暗号化した AES-GCM バンドルで、チーム内でトークンを安全に共有できます。"
+  },
+  "optionsExportEncrypted": {
+    "message": "暗号化してエクスポート"
+  },
+  "optionsDecryptFile": {
+    "message": "ファイルを復号"
+  },
+  "optionsRedactedJson": {
+    "message": "秘匿化 JSON"
+  },
+  "optionsRedactedDescPrefix": {
+    "message": "Authorization、Cookie、APIキー、トークンを次に置き換えます: "
+  },
+  "optionsRedactedDescSuffix": {
+    "message": "。"
+  },
+  "optionsDownloadJson": {
+    "message": "JSONをダウンロード"
+  },
+  "optionsTestUrlTitle": {
+    "message": "テストURLとcURLエクスポート"
+  },
+  "optionsMatchingProfiles": {
+    "message": "一致するプロファイル: $1"
+  },
+  "optionsNone": {
+    "message": "なし"
+  },
+  "optionsCompiledRulesTitle": {
+    "message": "コンパイル済み declarativeNetRequest ルール（$1）"
+  },
+  "optionsLabelRulesJson": {
+    "message": "ルールJSON"
+  },
+  "optionsLabelRedactedJson": {
+    "message": "秘匿化JSON"
+  },
+  "authTitle": {
+    "message": "認証"
+  },
+  "authAddBearer": {
+    "message": "Bearer"
+  },
+  "authAddBasic": {
+    "message": "Basic"
+  },
+  "authAddApiKey": {
+    "message": "APIキー"
+  },
+  "authEmpty": {
+    "message": "認証ヘッダーが設定されていません。"
+  },
+  "authKindBearer": {
+    "message": "Bearerトークン"
+  },
+  "authKindBasic": {
+    "message": "Basic認証"
+  },
+  "authKindApiKey": {
+    "message": "APIキー"
+  },
+  "authRemoveAria": {
+    "message": "認証プリセットを削除"
+  },
+  "authTokenPlaceholder": {
+    "message": "トークン"
+  },
+  "authUsernamePlaceholder": {
+    "message": "ユーザー名"
+  },
+  "authPasswordPlaceholder": {
+    "message": "パスワード"
+  },
+  "authKeyValuePlaceholder": {
+    "message": "キーの値"
+  },
+  "conflictHeaderTitle": {
+    "message": "ヘッダーの競合"
+  },
+  "conflictOverlapping": {
+    "message": "プロファイルの重複"
+  },
+  "conflictMoreInSettings": {
+    "message": "設定にあと $1 件"
+  },
+  "headerAddHeader": {
+    "message": "ヘッダーを追加"
+  },
+  "headerEmpty": {
+    "message": "ヘッダーが設定されていません。"
+  },
+  "headerEnableAria": {
+    "message": "$1 を有効化"
+  },
+  "headerFallbackName": {
+    "message": "ヘッダー"
+  },
+  "headerOperationAria": {
+    "message": "ヘッダー操作"
+  },
+  "headerDeleteAria": {
+    "message": "ヘッダールールを削除"
+  },
+  "queryTitle": {
+    "message": "クエリパラメータ"
+  },
+  "queryEmpty": {
+    "message": "クエリパラメータの上書きはありません。"
+  },
+  "queryEnableAria": {
+    "message": "クエリパラメータ $1 を有効化"
+  },
+  "queryFallbackParam": {
+    "message": "パラメータ"
+  },
+  "queryOperationAria": {
+    "message": "クエリパラメータ操作"
+  },
+  "queryKeyPlaceholder": {
+    "message": "キー"
+  },
+  "queryValuePlaceholder": {
+    "message": "値"
+  },
+  "queryDeleteAria": {
+    "message": "クエリパラメータを削除"
+  },
+  "queryAddParam": {
+    "message": "パラメータを追加"
+  },
+  "vaultPassphraseMin": {
+    "message": "パスフレーズは8文字以上にしてください。"
+  },
+  "vaultPassphraseMismatch": {
+    "message": "パスフレーズが一致しません。"
+  },
+  "vaultSavedExport": {
+    "message": "暗号化エクスポートを保存しました（$1 件のプロファイル）。"
+  },
+  "vaultSelectFile": {
+    "message": "暗号化された .enc.json ファイルを選択するか貼り付けてください。"
+  },
+  "vaultEnterPassphrase": {
+    "message": "パスフレーズを入力してください。"
+  },
+  "vaultImported": {
+    "message": "$1 件のプロファイルをインポートしました。"
+  },
+  "vaultImportedWithNote": {
+    "message": "$1 件のプロファイルをインポートしました —「$2」。"
+  },
+  "vaultEncryptedExport": {
+    "message": "暗号化エクスポート"
+  },
+  "vaultDecryptImport": {
+    "message": "復号してインポート"
+  },
+  "vaultPassphraseLabel": {
+    "message": "パスフレーズ（8文字以上）"
+  },
+  "vaultConfirmPassphrase": {
+    "message": "パスフレーズの確認"
+  },
+  "vaultNotePlaceholder": {
+    "message": "ステージング用プロファイル"
+  },
+  "vaultEncrypting": {
+    "message": "暗号化中…"
+  },
+  "vaultDownloadEncJson": {
+    "message": ".enc.jsonをダウンロード"
+  },
+  "vaultFileOrJson": {
+    "message": "ファイルまたは JSON"
+  },
+  "vaultPassphrase": {
+    "message": "パスフレーズ"
+  },
+  "vaultDecrypting": {
+    "message": "復号中…"
+  },
+  "vaultImport": {
+    "message": "インポート"
+  },
+  "validationHeaderNameEmpty": {
+    "message": "ヘッダー名は空にできません。"
+  },
+  "validationHeaderNameCrlf": {
+    "message": "ヘッダー名に禁止された CR/LF 文字が含まれています。"
+  },
+  "validationHeaderNameWhitespace": {
+    "message": "ヘッダー名に空白は使用できません。"
+  },
+  "validationHeaderNameChars": {
+    "message": "ヘッダー名 \"$1\" に RFC 7230 のトークン構文外の文字が含まれています。"
+  },
+  "validationHeaderValueCrlf": {
+    "message": "ヘッダー値に禁止された CR/LF 文字が含まれています（CRLF インジェクションをブロック）。"
+  },
+  "validationHeaderValueControl": {
+    "message": "ヘッダー値に禁止された ASCII 制御文字または NUL バイトが含まれています。"
+  },
+  "validationQueryKeyEmpty": {
+    "message": "クエリパラメータのキーは空にできません。"
+  },
+  "validationQueryKeyControl": {
+    "message": "クエリパラメータのキーに禁止された制御文字が含まれています。"
+  },
+  "validationQueryValueControl": {
+    "message": "クエリパラメータの値に禁止された制御文字が含まれています。"
+  },
+  "validationDomainEmpty": {
+    "message": "ドメインは空にできません。"
+  },
+  "validationDomainInvalid": {
+    "message": "無効なドメイン \"$1\" です。\"api.example.com\" や \"localhost\" のようなホスト名を入力してください。"
+  },
+  "validationRegexEmpty": {
+    "message": "正規表現フィルターは空にできません。"
+  },
+  "validationRegexControl": {
+    "message": "正規表現フィルターに CR、LF、NUL バイトは使用できません。"
+  },
+  "validationRegexInvalidFallback": {
+    "message": "無効な正規表現"
+  },
+  "validationRegexSyntax": {
+    "message": "正規表現の構文エラー: $1"
+  },
+  "validationRegexBackreference": {
+    "message": "逆参照 \"$1\" は Chrome/Edge の RE2 regexFilter でサポートされていません。"
+  },
+  "validationRegexLookaround": {
+    "message": "先読み/後読みアサーションは Chrome/Edge の RE2 regexFilter でサポートされていません。"
+  },
+  "conflictTargetRequestHeader": {
+    "message": "リクエストヘッダー"
+  },
+  "conflictTargetResponseHeader": {
+    "message": "レスポンスヘッダー"
+  },
+  "conflictTargetQueryParam": {
+    "message": "クエリパラメータ"
+  },
+  "conflictAllUrls": {
+    "message": "すべての URL"
+  },
+  "conflictUrlFilterOverlap": {
+    "message": "（URL/正規表現フィルターの重複）"
+  },
+  "conflictMessageBothAppend": {
+    "message": "\"$1\" と \"$2\" はどちらも $5 で $3 \"$4\" を append します。値は優先度順に結合されます。"
+  },
+  "conflictMessageOverride": {
+    "message": "\"$1\"（$2）が \"$3\"（$4）の $5 \"$6\" を $7 で上書きします。"
+  },
+  "conflictSuggestionAppend": {
+    "message": "結合されたヘッダー値が意図したものか確認するか、ドメインスコープを絞ってください。"
+  },
+  "conflictSuggestionOverride": {
+    "message": "URL/ドメインのスコープを絞るか、一方のプロファイルを無効化するか、優先度を調整して意図した $1 が優先されるようにしてください。"
+  },
+  "authErrorBearerMissingToken": {
+    "message": "Bearer トークンプリセットにトークン値がありません。"
+  },
+  "authErrorBasicMissing": {
+    "message": "Basic 認証プリセットにはユーザー名またはパスワードが必要です。"
+  },
+  "authErrorBasicCrlf": {
+    "message": "Basic 認証の認証情報に CR/LF 文字は使用できません。"
+  },
+  "authErrorApiKeyMissingHeader": {
+    "message": "API キープリセットにはヘッダー名が必要です。"
+  },
+  "authErrorApiKeyMissingValue": {
+    "message": "API キープリセットには API キーの値が必要です。"
+  },
+  "authCommentBearer": {
+    "message": "認証プリセット: Bearer トークン"
+  },
+  "authCommentBasic": {
+    "message": "認証プリセット: Basic（$1）"
+  },
+  "authCommentApiKey": {
+    "message": "認証プリセット: $1"
+  },
+  "importWarnInvalidDomain": {
+    "message": "プロファイル \"$1\": 無効なドメインフィルター \"$2\" をスキップしました。"
+  },
+  "importWarnUnsupportedResourceType": {
+    "message": "プロファイル \"$1\": 未対応の resourceType フィルター \"$2\" をスキップしました。"
+  },
+  "importWarnNegativeRegex": {
+    "message": "プロファイル \"$1\": MV3 declarativeNetRequest は否定正規表現の除外（\"$2\"）をサポートしていません。除外ドメインを使って絞り込んでください。"
+  },
+  "importWarnIncompatibleRegex": {
+    "message": "プロファイル \"$1\": 互換性のない正規表現フィルター \"$2\"（$3）をスキップしました。"
+  },
+  "importWarnUnsupportedFilterType": {
+    "message": "プロファイル \"$1\": ModHeader のフィルター種別 \"$2\" は MV3 declarativeNetRequest でサポートされていないためスキップしました。"
+  },
+  "importWarnCombinedRegex": {
+    "message": "プロファイル \"$1\": $2 件の ModHeader URL 正規表現フィルターを 1 つの RE2 選択 regexFilter に結合しました。"
+  },
+  "importErrorModHeaderInvalidJson": {
+    "message": "ModHeader のインポートに失敗しました: 入力が有効な JSON ではありません。"
+  },
+  "importErrorNoModHeaderProfiles": {
+    "message": "ModHeader プロファイルが見つかりません。headers/respHeaders/filters を持つ ModHeader プロファイルオブジェクトの配列を指定してください。"
+  },
+  "importDefaultModHeaderProfileName": {
+    "message": "インポートした ModHeader プロファイル $1"
+  },
+  "importModHeaderDescription": {
+    "message": "ModHeader JSON からインポート"
+  },
+  "importDefaultProfileName": {
+    "message": "インポートしたプロファイル $1"
+  },
+  "importErrorInvalidJson": {
+    "message": "インポートに失敗しました: 入力が有効な JSON ではありません。"
+  },
+  "importErrorEncryptedVault": {
+    "message": "このファイルは暗号化された HeaderGuard ボルト（.headerguard.enc.json）です。パスフレーズを入力して暗号化ボルトの復号タブを使用してください。"
+  },
+  "importWarnRedactedBundle": {
+    "message": "秘匿化バンドルからインポートしました: 機密ヘッダーと認証の値に \"<REDACTED>\" プレースホルダーが含まれているため、使用前に置き換えてください。"
+  },
+  "importErrorUnrecognizedFormat": {
+    "message": "認識できない JSON 形式です。対応形式: 従来の ModHeader JSON エクスポートまたは HeaderGuard JSON エクスポート。"
+  },
+  "ruleInvalidHeaderNameFallback": {
+    "message": "無効なヘッダー名 \"$1\" です。"
+  },
+  "ruleHeaderValueError": {
+    "message": "ヘッダー \"$1\": $2"
+  },
+  "ruleIncludeDomainError": {
+    "message": "対象ドメインのエラー: $1"
+  },
+  "ruleExcludeDomainError": {
+    "message": "除外ドメインのエラー: $1"
+  },
+  "ruleMutuallyExclusiveFilters": {
+    "message": "プロファイルに urlFilter と regexFilter の両方が指定されていますが、Manifest V3 declarativeNetRequest では同時に使用できません。"
+  },
+  "ruleUrlFilterControlChars": {
+    "message": "urlFilter に禁止された CR、LF、NUL 文字が含まれています。"
+  },
+  "ruleInvalidRegexFallback": {
+    "message": "無効な RE2 regexFilter です。"
+  },
+  "ruleUnsupportedResourceType": {
+    "message": "未対応の declarativeNetRequest resourceType \"$1\" です。"
+  },
+  "ruleInvalidQueryKeyFallback": {
+    "message": "無効なクエリパラメータキー \"$1\" です。"
+  },
+  "ruleQueryValueError": {
+    "message": "クエリパラメータ \"$1\": $2"
+  },
+  "ruleKindHeaders": {
+    "message": "ヘッダー"
+  },
+  "ruleKindQuery": {
+    "message": "クエリ"
+  },
+  "ruleRegexQuotaExceeded": {
+    "message": "正規表現ルールの上限（$1）を超えたため、\"$3\" の $2ルールを破棄しました。"
+  },
+  "ruleDynamicQuotaExceeded": {
+    "message": "動的ルールの上限（$1）を超えたため、\"$3\" の $2ルールを破棄しました。"
+  },
+  "vaultErrorMalformedBase64": {
+    "message": "ボルトエンベロープ内の base64 エンコードが不正です。"
+  },
+  "vaultErrorWebCryptoUnavailable": {
+    "message": "このランタイムでは Web Crypto API（crypto.subtle）を利用できません。"
+  },
+  "vaultErrorPassphraseRequiredEncrypt": {
+    "message": "HeaderGuard ボルトを暗号化するにはパスフレーズが必要です。"
+  },
+  "vaultErrorPassphraseRequiredDecrypt": {
+    "message": "ボルトを復号するにはパスフレーズが必要です。"
+  },
+  "vaultErrorInvalidJson": {
+    "message": "ボルトファイルが有効な JSON ではありません。"
+  },
+  "vaultErrorInvalidFormat": {
+    "message": "無効または未対応の HeaderGuard 暗号化ボルト形式です。"
+  },
+  "vaultErrorInvalidParams": {
+    "message": "ボルトの暗号パラメータが無効または切り詰められています。"
+  },
+  "vaultErrorDecryptionFailed": {
+    "message": "復号に失敗しました: パスフレーズが間違っているか、ボルトファイルが破損/改ざんされています。"
+  },
+  "vaultErrorPayloadInvalidJson": {
+    "message": "復号されたボルトのペイロードが有効な JSON ではありません。"
+  },
+  "vaultErrorPayloadMissingProfiles": {
+    "message": "復号されたボルトのペイロードに profiles 配列が含まれていません。"
+  },
+  "defaultProfileName": {
+    "message": "デフォルト"
+  },
+  "defaultNewProfileName": {
+    "message": "新しいプロファイル"
+  },
+  "profileDefaultName": {
+    "message": "プロファイル $1"
+  },
+  "profileCopyName": {
+    "message": "$1（コピー）"
+  },
+  "badgePausedText": {
+    "message": "停止"
+  },
+  "badgeTitlePaused": {
+    "message": "HeaderGuard — 一時停止中（すべてのルールを停止）"
+  },
+  "badgeTitleActive": {
+    "message": "HeaderGuard — $1（$2）"
+  },
+  "badgeTitleProfilesOne": {
+    "message": "アクティブなプロファイル 1 件"
+  },
+  "badgeTitleProfilesMany": {
+    "message": "アクティブなプロファイル $1 件"
+  },
+  "badgeTitleRulesOne": {
+    "message": "DNR ルール 1 件"
+  },
+  "badgeTitleRulesMany": {
+    "message": "DNR ルール $1 件"
+  },
+  "badgeTitleNoActiveRules": {
+    "message": "HeaderGuard — 有効なルールなし"
+  },
+  "badgeConflictOne": {
+    "message": "競合 1 件を検出"
+  },
+  "badgeConflictMany": {
+    "message": "競合 $1 件を検出"
+  }
+}

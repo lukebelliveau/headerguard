@@ -5,6 +5,7 @@ import { ConflictBanner } from '../ui/components/ConflictBanner';
 import { HeaderRowEditor } from '../ui/components/HeaderRowEditor';
 import { QueryParamRowEditor } from '../ui/components/QueryParamRowEditor';
 import { useHeaderGuardState } from '../ui/hooks/useHeaderGuardState';
+import { t } from '../ui/i18n';
 
 type QuickTab = 'req' | 'resp' | 'auth' | 'query';
 
@@ -59,12 +60,12 @@ export const PopupApp: React.FC = () => {
       await navigator.clipboard.writeText(command);
       setCurlStatus(
         resolved.headers.length > 0
-          ? `Copied cURL (${resolved.headers.length})`
-          : 'Copied cURL (no headers)'
+          ? t('popupCopiedCurlCount', [String(resolved.headers.length)])
+          : t('popupCopiedCurlNoHeaders')
       );
       setTimeout(() => setCurlStatus(null), 2200);
     } catch {
-      setCurlStatus('Clipboard unavailable');
+      setCurlStatus(t('commonClipboardUnavailable'));
       setTimeout(() => setCurlStatus(null), 2200);
     }
   };
@@ -159,16 +160,16 @@ export const PopupApp: React.FC = () => {
             type="button"
             className="btn-ghost btn-xs"
             onClick={() => setGlobalEnabled(!state.globalEnabled)}
-            aria-label="Global master switch"
+            aria-label={t('popupMasterSwitchAria')}
           >
-            {state.globalEnabled ? 'Pause all' : 'Resume'}
+            {state.globalEnabled ? t('popupPauseAll') : t('popupResume')}
           </button>
           <button
             type="button"
             className="btn-ghost btn-xs"
             onClick={openSettings}
           >
-            Settings
+            {t('popupSettings')}
           </button>
         </div>
       </header>
@@ -189,12 +190,11 @@ export const PopupApp: React.FC = () => {
           className="profile-select"
           value={selectedProfile?.id ?? ''}
           onChange={(e) => selectProfile(e.target.value)}
-          aria-label="Active profile"
+          aria-label={t('popupActiveProfileAria')}
         >
           {state.profiles.map((p) => (
             <option key={p.id} value={p.id}>
-              {p.name}
-              {!p.enabled ? ' (off)' : ''}
+              {p.enabled ? p.name : t('popupProfileOffOption', [p.name])}
             </option>
           ))}
         </select>
@@ -203,8 +203,12 @@ export const PopupApp: React.FC = () => {
             type="button"
             className={`toggle ${selectedProfile.enabled ? 'on' : ''}`}
             onClick={() => toggleProfile(selectedProfile.id)}
-            title={selectedProfile.enabled ? 'Disable this profile' : 'Enable this profile'}
-            aria-label={`Toggle ${selectedProfile.name}`}
+            title={
+              selectedProfile.enabled
+                ? t('popupDisableProfileTitle')
+                : t('popupEnableProfileTitle')
+            }
+            aria-label={t('popupToggleProfileAria', [selectedProfile.name])}
           >
             <span className="toggle-knob" />
           </button>
@@ -213,7 +217,7 @@ export const PopupApp: React.FC = () => {
           type="button"
           className="btn btn-xs"
           onClick={() => addProfile()}
-          title="New profile"
+          title={t('popupNewProfileTitle')}
         >
           +
         </button>
@@ -237,33 +241,36 @@ export const PopupApp: React.FC = () => {
             />
             <span className="truncate">
               {!state.globalEnabled
-                ? 'Paused'
+                ? t('commonPaused')
                 : !selectedProfile.enabled
-                  ? 'Profile off'
+                  ? t('popupProfileOff')
                   : matchesCurrentTab
                     ? profileScoped
-                      ? `Matches ${activeHost}`
-                      : `All sites (${activeHost})`
-                    : `Scoped to ${selectedProfile.scope.includeDomains.join(', ') || 'other URLs'} — skips ${activeHost}`}
+                      ? t('popupMatchesHost', [activeHost])
+                      : t('popupAllSitesHost', [activeHost])
+                    : t('popupScopedSkips', [
+                        selectedProfile.scope.includeDomains.join(', ') || t('popupOtherUrls'),
+                        activeHost,
+                      ])}
             </span>
           </div>
           <div className="scope-strip-actions">
             {!profileScoped ? (
               <button type="button" className="btn-link" onClick={restrictToCurrentHost}>
-                Only this site
+                {t('popupOnlyThisSite')}
               </button>
             ) : !matchesCurrentTab ? (
               <>
                 <button type="button" className="btn-link" onClick={addCurrentHostToScope}>
-                  + Match site
+                  + {t('popupMatchSite')}
                 </button>
                 <button type="button" className="btn-link" onClick={clearScopeToAllSites}>
-                  All sites
+                  {t('commonAllSites')}
                 </button>
               </>
             ) : (
               <button type="button" className="btn-link" onClick={clearScopeToAllSites}>
-                All sites
+                {t('commonAllSites')}
               </button>
             )}
           </div>
@@ -277,7 +284,7 @@ export const PopupApp: React.FC = () => {
             className={`inline-tab ${quickTab === 'req' ? 'active' : ''}`}
             onClick={() => setQuickTab('req')}
           >
-            Request
+            {t('popupTabRequest')}
             {reqCount > 0 && <span className="tab-count">{reqCount}</span>}
           </button>
           <button
@@ -285,7 +292,7 @@ export const PopupApp: React.FC = () => {
             className={`inline-tab ${quickTab === 'resp' ? 'active' : ''}`}
             onClick={() => setQuickTab('resp')}
           >
-            Response
+            {t('popupTabResponse')}
             {respCount > 0 && <span className="tab-count">{respCount}</span>}
           </button>
           <button
@@ -293,7 +300,7 @@ export const PopupApp: React.FC = () => {
             className={`inline-tab ${quickTab === 'auth' ? 'active' : ''}`}
             onClick={() => setQuickTab('auth')}
           >
-            Auth
+            {t('popupTabAuth')}
             {authCount > 0 && <span className="tab-count">{authCount}</span>}
           </button>
           <button
@@ -301,7 +308,7 @@ export const PopupApp: React.FC = () => {
             className={`inline-tab ${quickTab === 'query' ? 'active' : ''}`}
             onClick={() => setQuickTab('query')}
           >
-            Query
+            {t('popupTabQuery')}
             {queryCount > 0 && <span className="tab-count">{queryCount}</span>}
           </button>
         </nav>
@@ -312,12 +319,12 @@ export const PopupApp: React.FC = () => {
 
         {selectedProfile && quickTab === 'req' && (
           <HeaderRowEditor
-            title="Request headers"
+            title={t('commonRequestHeaders')}
             headers={selectedProfile.requestHeaders}
             compact
             hideTitle
-            namePlaceholder="Header name"
-            valuePlaceholder="Value"
+            namePlaceholder={t('popupHeaderNamePlaceholder')}
+            valuePlaceholder={t('commonValuePlaceholder')}
             onChange={(requestHeaders) =>
               updateProfile(selectedProfile.id, (p) => ({ ...p, requestHeaders }))
             }
@@ -326,7 +333,7 @@ export const PopupApp: React.FC = () => {
 
         {selectedProfile && quickTab === 'resp' && (
           <HeaderRowEditor
-            title="Response headers"
+            title={t('commonResponseHeaders')}
             headers={selectedProfile.responseHeaders}
             compact
             hideTitle
@@ -362,16 +369,20 @@ export const PopupApp: React.FC = () => {
 
       <footer className="popup-footer">
         <button type="button" className="btn-link" onClick={handleCopyCurl}>
-          {curlStatus ?? 'Copy cURL'}
+          {curlStatus ?? t('popupCopyCurl')}
         </button>
         <span className="dim">
           {!state.globalEnabled
-            ? 'Paused'
+            ? t('commonPaused')
             : compiled.diagnostics.length > 0
-              ? `${compiled.diagnostics.length} invalid rule${compiled.diagnostics.length === 1 ? '' : 's'}`
+              ? compiled.diagnostics.length === 1
+                ? t('popupInvalidRuleOne')
+                : t('popupInvalidRulesMany', [String(compiled.diagnostics.length)])
               : activeHeaderRuleCount === 0
-                ? 'No active overrides'
-                : `${activeHeaderRuleCount} override${activeHeaderRuleCount === 1 ? '' : 's'} active`}
+                ? t('popupNoActiveOverrides')
+                : activeHeaderRuleCount === 1
+                  ? t('popupOverrideOne')
+                  : t('popupOverridesMany', [String(activeHeaderRuleCount)])}
         </span>
       </footer>
     </div>

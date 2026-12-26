@@ -1,4 +1,5 @@
 import type { AuthPreset, HeaderRule } from '../types/models';
+import { t } from './i18n';
 
 /**
  * UTF-8 safe Base64 encoder that works identically in Chrome/Edge MV3 service workers,
@@ -39,7 +40,7 @@ export function materializeAuthPreset(preset: AuthPreset): MaterializedAuthHeade
     case 'bearer': {
       const token = preset.token ?? '';
       if (!token.trim()) {
-        return { header: null, error: 'Bearer Token preset is missing a token value.' };
+        return { header: null, error: t('authErrorBearerMissingToken') };
       }
       const prefix = preset.prefix !== undefined ? preset.prefix : 'Bearer ';
       return {
@@ -49,7 +50,7 @@ export function materializeAuthPreset(preset: AuthPreset): MaterializedAuthHeade
           operation: 'set',
           name: 'Authorization',
           value: `${prefix}${token}`,
-          comment: preset.label || 'Auth Preset: Bearer Token',
+          comment: preset.label || t('authCommentBearer'),
         },
       };
     }
@@ -58,12 +59,12 @@ export function materializeAuthPreset(preset: AuthPreset): MaterializedAuthHeade
       const username = preset.username ?? '';
       const password = preset.password ?? '';
       if (!username && !password) {
-        return { header: null, error: 'Basic Auth preset requires a username or password.' };
+        return { header: null, error: t('authErrorBasicMissing') };
       }
       if (/[\r\n]/.test(username) || /[\r\n]/.test(password)) {
         return {
           header: null,
-          error: 'Basic Auth credentials cannot contain CR/LF characters.',
+          error: t('authErrorBasicCrlf'),
         };
       }
       const encoded = encodeBase64Utf8(`${username}:${password}`);
@@ -74,7 +75,7 @@ export function materializeAuthPreset(preset: AuthPreset): MaterializedAuthHeade
           operation: 'set',
           name: 'Authorization',
           value: `Basic ${encoded}`,
-          comment: preset.label || `Auth Preset: Basic (${username})`,
+          comment: preset.label || t('authCommentBasic', [username]),
         },
       };
     }
@@ -83,10 +84,10 @@ export function materializeAuthPreset(preset: AuthPreset): MaterializedAuthHeade
       const headerName = (preset.headerName ?? 'X-API-Key').trim();
       const apiKey = preset.apiKey ?? '';
       if (!headerName) {
-        return { header: null, error: 'API Key preset requires a header name.' };
+        return { header: null, error: t('authErrorApiKeyMissingHeader') };
       }
       if (!apiKey) {
-        return { header: null, error: 'API Key preset requires an API key value.' };
+        return { header: null, error: t('authErrorApiKeyMissingValue') };
       }
       const prefix = preset.prefix ?? '';
       return {
@@ -96,7 +97,7 @@ export function materializeAuthPreset(preset: AuthPreset): MaterializedAuthHeade
           operation: 'set',
           name: headerName,
           value: `${prefix}${apiKey}`,
-          comment: preset.label || `Auth Preset: ${headerName}`,
+          comment: preset.label || t('authCommentApiKey', [headerName]),
         },
       };
     }
